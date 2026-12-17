@@ -2,16 +2,52 @@ name: Check
 on: [push, pull_request]
 permissions:
   contents: read
+
 jobs:
   starter:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+          package-manager-cache: false
       - run: npm install --global pnpm@11.5.1
       - run: node --test tests/starter.test.mjs
+      - name: Identify stable version tags
+        id: version
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        run: |
+          number='(0|[1-9][0-9]*)'
+          if [[ "$GITHUB_REF_NAME" =~ ^v${number}\.${number}\.${number}$ ]]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: starter
+    if: needs.starter.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the archive
+        run: |
+          git archive --prefix=game-starter/ --format=zip -o game-starter.zip HEAD
+          unzip -tq game-starter.zip
+          sha256sum game-starter.zip > game-starter.zip.sha256
+      - name: Publish the tagged version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.starter.outputs.version }}
+        run: |
+          gh release create "$TAG" game-starter.zip game-starter.zip.sha256 \
+            --verify-tag --generate-notes --title "Game Starter $TAG"

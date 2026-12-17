@@ -8,11 +8,17 @@ Use English or Chinese in issues and pull requests. Please describe the game set
    使用 Node 24 和 pnpm 11。派生并克隆仓库，每个分支聚焦一项行为，在临时新目录验证示例。
 2. Run `node --test tests/starter.test.mjs`. The integration tests fetch dependencies and remove their own temporary projects. Add a regression test for a bug fix.
    执行上述测试。集成测试会下载依赖并清理自己创建的临时项目。修复问题时请补回归测试。
-3. Update both README and SKILL languages. Keep companion guides bilingual and confirm the generated files work without sibling repositories.
-   同步维护中英文 README、SKILL 和双语配套指南，验证生成结果不依赖同级仓库。
+3. Update both README and SKILL languages. Keep the game template in English and companion guides bilingual and confirm the generated files work without sibling repositories.
+   游戏模板统一用英文，仓库 README、SKILL 和配套指南保留双语，验证生成结果不依赖同级仓库。
 4. Include commands, outcomes and untested platforms in the pull request. Only contribute material you may share under the project's MIT license.
    在拉取请求中列出命令、结果和未测平台。仅提交有权按 MIT 许可分享的内容。
 
 Discuss the work respectfully. Avoid harassment and private information. Maintainers may remove abusive content or restrict participation.
 
 请就事论事，尊重参与者，避免骚扰与披露私人信息。维护者可以移除不当内容或限制参与。
+
+## Releases · 版本发布
+
+Maintainers publish a stable version by pushing a new tag in the form `vMAJOR.MINOR.PATCH` on the reviewed commit. For example, `v1.2.3` qualifies. Branch pushes, pull requests and preview tags such as `v1.2.3-rc.1` only run checks. After the tests pass, GitHub Actions publishes the tagged source as `game-starter.zip` with a SHA-256 checksum and generated release notes. Use a new version for corrections.
+
+维护者确定正式发布时，在已审查的提交上推送形如 `v1.2.3` 的新标签。分支推送、拉取请求和 `v1.2.3-rc.1` 等预览标签只运行检查。测试通过后，GitHub Actions 自动发布带有更新说明的 GitHub Release，附上 `game-starter.zip` 和 SHA-256 校验文件。已发布版本如需修正，请使用新版本号。
