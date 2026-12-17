@@ -53,6 +53,6 @@ For Codex, place the complete repository in `~/.codex/skills/game-starter` or yo
 - Add `--ios`, `--android` or both to create.mjs for standalone mobile/ dependencies and native sync. Replace the sample debug ID before distribution. For compilation and signing, set up the [native toolchain](https://capacitorjs.com/docs/getting-started/environment-setup).
 - Supply `--skills /trusted/project/.agents` to prefer matching custom skills. Review their scripts, assets and licenses first. Missing entries use the bundled guides. Legacy `--puzzle` is accepted. Puzzle is included by default.
 - In a generated game run `pnpm verify` for checks, tests and production build, then `pnpm preview`. Use `pnpm build:mobile` before running `pnpm exec cap sync ios` or its Android equivalent inside mobile/.
-- Record device and browser checks separately. For starter development run `node --test tests/starter.test.mjs` in this repository.
+- Record device and browser checks separately. For starter development run `node --test tests/*.test.mjs` in this repository.
 
 The starter and its original guides use the [MIT License](LICENSE). Keep the included notice when redistributing starter code. Separately installed dependencies, user assets and external services have their own terms.

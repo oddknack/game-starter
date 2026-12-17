@@ -1,0 +1,107 @@
+name: CI and Release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.tag }}
+      previous: ${{ steps.summary.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.5.1
+
+      - name: Verify stable release tag
+        id: version
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+        run: |
+          number='(0|[1-9][0-9]*)'
+          if [[ "$GITHUB_REF_NAME" =~ ^v${number}\.${number}\.${number}$ ]]; then
+            test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test project creation, builds and release notes
+        run: node --test tests/*.test.mjs
+
+      - name: Package and verify the starter
+        run: |
+          mkdir "$RUNNER_TEMP/package"
+          git archive --prefix=game-starter/ --format=zip -o "$RUNNER_TEMP/package/game-starter.zip" HEAD
+          cd "$RUNNER_TEMP/package"
+          unzip -tq game-starter.zip
+          sha256sum game-starter.zip > game-starter.zip.sha256
+
+      - name: Prepare direct commit summary
+        id: summary
+        if: steps.version.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/commit-notes.mjs > "$RUNNER_TEMP/package/commits.md"
+
+      - name: Upload release package
+        if: steps.version.outputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: game-starter
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: needs.build.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: game-starter
+          path: ${{ runner.temp }}/package
+
+      - name: Publish release
+        working-directory: ${{ runner.temp }}/package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.version }}
+          PREVIOUS: ${{ needs.build.outputs.previous }}
+        run: |
+          sha256sum --check game-starter.zip.sha256
+          args=(-f tag_name="$TAG")
+          if [[ -n "$PREVIOUS" ]]; then
+            args+=(-f previous_tag_name="$PREVIOUS")
+          fi
+          gh api "repos/$GH_REPO/releases/generate-notes" "${args[@]}" --jq .body > generated.md
+          if grep -Eq '^[*-] ' generated.md; then
+            cp generated.md notes.md
+          else
+            cat commits.md generated.md > notes.md
+          fi
+          gh release create "$TAG" game-starter.zip game-starter.zip.sha256 \
+            --verify-tag --title "$TAG" --notes-file notes.md

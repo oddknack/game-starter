@@ -53,6 +53,6 @@ Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义
 - 新建时添加 `--ios`、`--android` 或两者，创建独立 mobile/ 依赖并同步原生工程。发行前替换示例调试标识。编译与签名要另行准备[原生工具链](https://capacitorjs.com/docs/getting-started/environment-setup)。
 - `--skills /可信项目/.agents` 优先使用同名自定义技能，缺少的项目由内置指南补齐。使用前检查脚本、素材与许可证。兼容旧参数 `--puzzle`，现在默认包含解谜技能。
 - 游戏目录内用 `pnpm verify` 检查、测试和构建，`pnpm preview` 试玩。原生同步先执行 `pnpm build:mobile`，再进入 mobile/ 运行 `pnpm exec cap sync ios` 或对应 Android 命令。
-- 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `node --test tests/starter.test.mjs`。
+- 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `node --test tests/*.test.mjs`。
 
 脚手架与原创技能使用 [MIT 许可证](LICENSE)。分发脚手架代码时请保留许可声明。外部依赖、自备素材和第三方服务遵循各自条款。
