@@ -1,4 +1,4 @@
-# Oddknack Game Starter
+# Game Starter
 
 [简体中文](README.zh-CN.md) · [Agent guide](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
@@ -11,8 +11,8 @@ The starter includes eight original bilingual companion guides. A fresh clone wo
 Use Node.js 24, pnpm 11 and Git. The first project install needs npm registry access. Run from a parent directory that will hold the starter and the game side by side.
 
 ```sh
-git clone https://github.com/oddknack/oddknack-game-starter.git
-node oddknack-game-starter/scripts/create.mjs ./Moon-Post
+git clone https://github.com/oddknack/game-starter.git
+node game-starter/scripts/create.mjs ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
@@ -24,16 +24,16 @@ Open the URL printed by Vite. Tap, click or focus the button and press Space. Th
 If the project only has the starter, run this from the parent directory with both folders present. Substitute the path to the game containing package.json.
 
 ```sh
-node oddknack-game-starter/scripts/install-skills.mjs ./My-Game
+node game-starter/scripts/install-skills.mjs ./My-Game
 ```
 
-This offline command writes only under .agents/. It preserves existing skill folders, including earlier starter versions, and reports incomplete ones for manual review. You can run it repeatedly. The initial creator refuses an existing destination.
+This offline command writes only under .agents/. It preserves existing skill folders and reports incomplete ones for review. If the starter uses its previous name, the installer reuses that folder to keep local links working. You can run it repeatedly. The initial creator refuses an existing destination.
 
 ## What is installed?
 
 | Folder in .agents/skills | Use it for |
 | --- | --- |
-| [oddknack-game-starter](SKILL.md) | Project setup, architecture, delivery and verification |
+| [game-starter](SKILL.md) | Project setup, architecture, delivery and verification |
 | [game-design](companions/game-design.md) | Goals, feedback and onboarding |
 | [level-design](companions/level-design.md) | Routes and pacing |
 | [puzzle](companions/puzzle.md) | Solvers, replay and undo |
@@ -43,9 +43,9 @@ This offline command writes only under .agents/. It preserves existing skill fol
 | [audio-design](companions/audio-design.md) | Mixing and interruptions |
 | [ego-browser](companions/ego-browser.md) | A browser playtest checklist |
 
-For Codex, place the complete repository in `~/.codex/skills/oddknack-game-starter` or your configured skills directory. Other agents can read SKILL.md directly. In a generated project start with AGENTS.md. Example request:
+For Codex, place the complete repository in `~/.codex/skills/game-starter` or your configured skills directory. Other agents can read SKILL.md directly. In a generated project start with AGENTS.md. Example request:
 
-> Use $oddknack-game-starter to create a portrait delivery puzzle. Connect three pairs of matching symbols without crossing routes. Build one solvable level, undo, restart and a win screen. Use placeholders and report the checks you ran.
+> Use $game-starter to create a portrait delivery puzzle. Connect three pairs of matching symbols without crossing routes. Build one solvable level, undo, restart and a win screen. Use placeholders and report the checks you ran.
 
 ## Options and verification
 

@@ -1,4 +1,4 @@
-# Oddknack Game Starter
+# Game Starter
 
 [English](README.md) · [中文开发技能](SKILL.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT 许可](LICENSE)
 
@@ -11,8 +11,8 @@
 准备 Node.js 24、pnpm 11 和 Git。首次安装需要能访问 npm 仓库。进入存放项目的父目录，下面会生成两个同级文件夹。
 
 ```sh
-git clone https://github.com/oddknack/oddknack-game-starter.git
-node oddknack-game-starter/scripts/create.mjs ./Moon-Post
+git clone https://github.com/oddknack/game-starter.git
+node game-starter/scripts/create.mjs ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
@@ -24,16 +24,16 @@ pnpm dev
 如果原项目只有 starter，在两个目录所在的父目录运行下列命令。把 My-Game 换成含 package.json 的游戏目录。
 
 ```sh
-node oddknack-game-starter/scripts/install-skills.mjs ./My-Game
+node game-starter/scripts/install-skills.mjs ./My-Game
 ```
 
-补装可离线重复执行，只写 .agents/。已有目录和旧版 starter 会保留，目录不完整时会提示检查。新建命令拒绝覆盖已有项目。
+补装可离线重复执行，只写 .agents/。已有技能保留原样。使用旧名称的项目会沿用旧目录，避免重复安装或破坏已有链接。目录不完整时会提示检查。新建命令拒绝覆盖已有项目。
 
 ## 安装清单
 
 | .agents/skills 下的目录 | 用途 |
 | --- | --- |
-| [oddknack-game-starter](SKILL.zh-CN.md) | 初始化、架构、技术选型与验收 |
+| [game-starter](SKILL.zh-CN.md) | 初始化、架构、技术选型与验收 |
 | [game-design](companions/game-design.md) | 玩法、反馈和教学 |
 | [level-design](companions/level-design.md) | 路线和关卡节奏 |
 | [puzzle](companions/puzzle.md) | 求解、回放与撤销 |
@@ -43,9 +43,9 @@ node oddknack-game-starter/scripts/install-skills.mjs ./My-Game
 | [audio-design](companions/audio-design.md) | 混音与音频中断 |
 | [ego-browser](companions/ego-browser.md) | 浏览器试玩验收清单 |
 
-Codex 用户可把完整仓库放进 `~/.codex/skills/oddknack-game-starter` 或自定义的技能目录。其他 Agent 直接读 SKILL.md 或 SKILL.zh-CN.md。进入生成的游戏后先读 AGENTS.md。可以这样下达任务：
+Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义的技能目录。其他 Agent 直接读 SKILL.md 或 SKILL.zh-CN.md。进入生成的游戏后先读 AGENTS.md。可以这样下达任务：
 
-> 使用 $oddknack-game-starter 创建一款竖屏送信解谜游戏。把三对相同图案连接起来，路线不能交叉。先做一个可解关卡、撤销、重试和通关画面，使用占位图，报告实际测试结果。
+> 使用 $game-starter 创建一款竖屏送信解谜游戏。把三对相同图案连接起来，路线不能交叉。先做一个可解关卡、撤销、重试和通关画面，使用占位图，报告实际测试结果。
 
 ## 参数和验证
 

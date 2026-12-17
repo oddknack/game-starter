@@ -1,9 +1,9 @@
 ---
-name: oddknack-game-starter
+name: game-starter
 description: Scaffold a mobile JavaScript game, repair missing project skills, decide when to add Capacitor and validate the first playable level. 创建竖屏小游戏、补装项目技能、选型和验证首关。
 ---
 
-# Oddknack Game Starter
+# Game Starter
 
 [中文完整指南](SKILL.zh-CN.md) · [English](#start-a-project)
 
@@ -11,10 +11,10 @@ For an existing game, read AGENTS.md, DESIGN.md and the current roadmap first. R
 
 ## Start a project
 
-Use the path to this skill as S. The default below assumes a user installation. With only this file, clone https://github.com/oddknack/oddknack-game-starter.git and set S to that directory.
+Use the path to this skill as S. The default below assumes a user installation. With only this file, clone https://github.com/oddknack/game-starter.git and set S to that directory.
 
 ```sh
-S="${CODEX_HOME:-$HOME/.codex}/skills/oddknack-game-starter"
+S="${CODEX_HOME:-$HOME/.codex}/skills/game-starter"
 node "$S/scripts/create.mjs" ./Moon-Post
 cd Moon-Post
 pnpm dev

@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { starter } from '../scripts/skills.mjs'
 
 const expected = ['audio-design', 'create-game-assets', 'ego-browser', 'game-design', 'game-feel',
-  'game-ui-and-hud', 'level-design', 'oddknack-game-starter', 'puzzle']
+  'game-starter', 'game-ui-and-hud', 'level-design', 'puzzle']
 
 function setup(t) {
   const parent = mkdtempSync(join(tmpdir(), 'game starter-'))
@@ -41,17 +41,20 @@ test('create, install packages, check, test and build without any sibling reposi
   const { root, skills, command } = setup(t)
   ok(command('create'))
   check(skills)
+  for (const file of ['README.md', 'AGENTS.md']) {
+    assert.ok(readFileSync(join(root, file), 'utf8').includes('.agents/skills/game-starter/SKILL.md'))
+  }
   assert.ok(existsSync(join(root, 'pnpm-lock.yaml')))
   assert.ok(existsSync(join(root, 'dist/index.html')))
   assert.ok(!existsSync(join(root, 'mobile')))
-  assert.ok(!existsSync(join(skills, 'oddknack-game-starter/.git')))
+  assert.ok(!existsSync(join(skills, 'game-starter/.git')))
   assert.notEqual(command('create').status, 0)
 })
 
 test('repair a starter-only project twice and preserve customization', t => {
   const { root, skills, command, existing } = setup(t)
   existing()
-  const original = join(skills, 'oddknack-game-starter')
+  const original = join(skills, 'game-starter')
   mkdirSync(original, { recursive: true })
   const customized = readFileSync(join(starter, 'SKILL.md'), 'utf8') + '\nLocal edits\n'
   writeFileSync(join(original, 'SKILL.md'), customized)
@@ -96,4 +99,18 @@ test('use trusted overrides and fill remaining skills from the bundle', t => {
   ok(command('create', '--skills', custom, '--puzzle'))
   check(skills)
   assert.equal(readFileSync(join(skills, 'create-game-assets/extra.txt'), 'utf8'), 'custom')
+})
+
+test('repair a project created before the rename without duplicating its starter', t => {
+  const { skills, command, existing } = setup(t)
+  existing()
+  const legacy = join(skills, 'oddknack-game-starter')
+  mkdirSync(legacy, { recursive: true })
+  const original = '---\nname: oddknack-game-starter\ndescription: Earlier starter\n---\nLocal edits\n'
+  writeFileSync(join(legacy, 'SKILL.md'), original)
+  ok(command('install-skills'))
+  ok(command('install-skills'))
+  assert.equal(readFileSync(join(legacy, 'SKILL.md'), 'utf8'), original)
+  assert.equal(readdirSync(skills).length, 9)
+  assert.ok(!existsSync(join(skills, 'game-starter')))
 })

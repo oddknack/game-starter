@@ -43,7 +43,11 @@ export function install(root, custom) {
     count++
     console.log('add / 添加', id)
   }
-  copyOnce('oddknack-game-starter', dest => {
+  // Keep existing projects' local skill links and user edits intact.
+  const legacy = 'oddknack-game-starter'
+  const starterId = !existsSync(join(target, 'game-starter')) && existsSync(join(target, legacy))
+    ? legacy : 'game-starter'
+  copyOnce(starterId, dest => {
     for (const part of ['SKILL.md', 'SKILL.zh-CN.md', 'LICENSE', 'agents', 'scripts', 'assets', 'companions']) {
       cpSync(join(starter, part), join(dest, part), { recursive: true })
     }
@@ -60,7 +64,7 @@ export function install(root, custom) {
   }
   const licenses = join(agents, 'licenses')
   directory(licenses)
-  const license = join(licenses, 'oddknack-game-starter-MIT.txt')
+  const license = join(licenses, starterId + '-MIT.txt')
   if (!existsSync(license)) writeFileSync(license, readFileSync(join(starter, 'LICENSE')), { flag: 'wx' })
   if (source && existsSync(join(source, 'licenses'))) {
     cpSync(join(source, 'licenses'), licenses, { recursive: true, force: false })
