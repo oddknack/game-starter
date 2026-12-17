@@ -1,0 +1,99 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { starter } from '../scripts/skills.mjs'
+
+const expected = ['audio-design', 'create-game-assets', 'ego-browser', 'game-design', 'game-feel',
+  'game-ui-and-hud', 'level-design', 'oddknack-game-starter', 'puzzle']
+
+function setup(t) {
+  const parent = mkdtempSync(join(tmpdir(), 'game starter-'))
+  t.after(() => rmSync(parent, { recursive: true, force: true }))
+  const root = join(parent, 'New-Game')
+  const skills = join(root, '.agents', 'skills')
+  const command = (script, ...args) => spawnSync(process.execPath,
+    [join(starter, 'scripts', script + '.mjs'), root, ...args], { cwd: parent, encoding: 'utf8' })
+  function existing() {
+    mkdirSync(root)
+    writeFileSync(join(root, 'package.json'), '{}')
+  }
+  return { parent, root, skills, command, existing }
+}
+
+function ok(run) {
+  assert.equal(run.status, 0, run.stdout + run.stderr)
+}
+
+function check(skills) {
+  assert.deepEqual(readdirSync(skills).sort(), expected)
+  for (const id of expected) {
+    const text = readFileSync(join(skills, id, 'SKILL.md'), 'utf8')
+    assert.ok(text.startsWith('---\nname: ' + id + '\n'))
+    assert.match(text, /[\u4e00-\u9fff]/)
+    assert.match(text, /[a-zA-Z]{5}/)
+  }
+}
+
+test('create, install packages, check, test and build without any sibling repositories', t => {
+  const { root, skills, command } = setup(t)
+  ok(command('create'))
+  check(skills)
+  assert.ok(existsSync(join(root, 'pnpm-lock.yaml')))
+  assert.ok(existsSync(join(root, 'dist/index.html')))
+  assert.ok(!existsSync(join(root, 'mobile')))
+  assert.ok(!existsSync(join(skills, 'oddknack-game-starter/.git')))
+  assert.notEqual(command('create').status, 0)
+})
+
+test('repair a starter-only project twice and preserve customization', t => {
+  const { root, skills, command, existing } = setup(t)
+  existing()
+  const original = join(skills, 'oddknack-game-starter')
+  mkdirSync(original, { recursive: true })
+  const customized = readFileSync(join(starter, 'SKILL.md'), 'utf8') + '\nLocal edits\n'
+  writeFileSync(join(original, 'SKILL.md'), customized)
+  ok(command('install-skills'))
+  check(skills)
+  const second = command('install-skills')
+  ok(second)
+  assert.match(second.stdout, /新增 0/)
+  assert.equal(readFileSync(join(original, 'SKILL.md'), 'utf8'), customized)
+  assert.equal(readFileSync(join(root, 'package.json'), 'utf8'), '{}')
+  assert.deepEqual(readdirSync(root).sort(), ['.agents', 'package.json'])
+})
+
+test('detect incomplete skills without overwriting or hiding other missing entries', t => {
+  const { skills, command, existing } = setup(t)
+  existing()
+  mkdirSync(join(skills, 'puzzle'), { recursive: true })
+  const result = command('install-skills')
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /puzzle/)
+  assert.deepEqual(readdirSync(join(skills, 'puzzle')), [])
+  assert.ok(existsSync(join(skills, 'game-feel/SKILL.md')))
+})
+
+test('reject missing project or redirected skills directory', t => {
+  const { root, parent, command, existing } = setup(t)
+  assert.notEqual(command('install-skills').status, 0)
+  assert.ok(!existsSync(root))
+  existing()
+  symlinkSync(parent, join(root, '.agents'), 'dir')
+  assert.notEqual(command('install-skills').status, 0)
+  assert.ok(!existsSync(join(parent, 'skills')))
+})
+
+test('use trusted overrides and fill remaining skills from the bundle', t => {
+  const { parent, command, skills } = setup(t)
+  const custom = join(parent, 'trusted')
+  const art = join(custom, 'skills/create-game-assets')
+  mkdirSync(art, { recursive: true })
+  cpSync(join(starter, 'companions/create-game-assets.md'), join(art, 'SKILL.md'))
+  writeFileSync(join(art, 'extra.txt'), 'custom')
+  ok(command('create', '--skills', custom, '--puzzle'))
+  check(skills)
+  assert.equal(readFileSync(join(skills, 'create-game-assets/extra.txt'), 'utf8'), 'custom')
+})

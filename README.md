@@ -1,0 +1,58 @@
+# Oddknack Game Starter
+
+[简体中文](README.zh-CN.md) · [Agent guide](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+
+Build a portrait 2D game with JavaScript, Canvas and Vite. One command creates a working input demo, installs dependencies, runs tests, produces a Web build and installs **nine project skills**. Add iOS or Android with Capacitor when needed.
+
+The starter includes eight original bilingual companion guides. A fresh clone works without any other game repository. Skills are Markdown instructions for an agent. Browser binaries, native SDKs, image generation services and credentials are separate.
+
+## Quick start
+
+Use Node.js 24, pnpm 11 and Git. The first project install needs npm registry access. Run from a parent directory that will hold the starter and the game side by side.
+
+```sh
+git clone https://github.com/oddknack/oddknack-game-starter.git
+node oddknack-game-starter/scripts/create.mjs ./Moon-Post
+cd Moon-Post
+pnpm dev
+```
+
+Open the URL printed by Vite. Tap, click or focus the button and press Space. The counter should cycle through 0 → 1 → 2 → 3 → 0. The demo follows the browser language (Chinese or English). Replace the lights mechanic and its test with your first level.
+
+## Already have a game?
+
+If the project only has the starter, run this from the parent directory with both folders present. Substitute the path to the game containing package.json.
+
+```sh
+node oddknack-game-starter/scripts/install-skills.mjs ./My-Game
+```
+
+This offline command writes only under .agents/. It preserves existing skill folders, including earlier starter versions, and reports incomplete ones for manual review. You can run it repeatedly. The initial creator refuses an existing destination.
+
+## What is installed?
+
+| Folder in .agents/skills | Use it for |
+| --- | --- |
+| [oddknack-game-starter](SKILL.md) | Project setup, architecture, delivery and verification |
+| [game-design](companions/game-design.md) | Goals, feedback and onboarding |
+| [level-design](companions/level-design.md) | Routes and pacing |
+| [puzzle](companions/puzzle.md) | Solvers, replay and undo |
+| [game-ui-and-hud](companions/game-ui-and-hud.md) | Touch, accessibility and visual consistency |
+| [create-game-assets](companions/create-game-assets.md) | Art direction, provenance and optional Gen-image workflow |
+| [game-feel](companions/game-feel.md) | Input response and animation |
+| [audio-design](companions/audio-design.md) | Mixing and interruptions |
+| [ego-browser](companions/ego-browser.md) | A browser playtest checklist |
+
+For Codex, place the complete repository in `~/.codex/skills/oddknack-game-starter` or your configured skills directory. Other agents can read SKILL.md directly. In a generated project start with AGENTS.md. Example request:
+
+> Use $oddknack-game-starter to create a portrait delivery puzzle. Connect three pairs of matching symbols without crossing routes. Build one solvable level, undo, restart and a win screen. Use placeholders and report the checks you ran.
+
+## Options and verification
+
+- Use a new folder name starting with a letter. Letters, digits and single hyphens between words are supported.
+- Add `--ios`, `--android` or both to create.mjs for standalone mobile/ dependencies and native sync. Replace the sample debug ID before distribution. For compilation and signing, set up the [native toolchain](https://capacitorjs.com/docs/getting-started/environment-setup).
+- Supply `--skills /trusted/project/.agents` to prefer matching custom skills. Review their scripts, assets and licenses first. Missing entries use the bundled guides. Legacy `--puzzle` is accepted. Puzzle is included by default.
+- In a generated game run `pnpm verify` for checks, tests and production build, then `pnpm preview`. Use `pnpm build:mobile` before running `pnpm exec cap sync ios` or its Android equivalent inside mobile/.
+- Record device and browser checks separately. For starter development run `node --test tests/starter.test.mjs` in this repository.
+
+The starter and its original guides use the [MIT License](LICENSE). Keep the included notice when redistributing starter code. Separately installed dependencies, user assets and external services have their own terms.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oddknack Game Starter · 游戏开发"
+  short_description: "Bootstrap a JS game with eight skills · 创建游戏并安装八项技能"
+  default_prompt: "Use $oddknack-game-starter to create a portrait puzzle game and verify its first level. 创建竖屏解谜游戏并验证首关。"
