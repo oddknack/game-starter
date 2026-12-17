@@ -17,7 +17,7 @@ cd Moon-Post
 pnpm dev
 ```
 
-Open the URL printed by Vite. Tap, click or focus the button and press Space. The counter should cycle through 0 → 1 → 2 → 3 → 0. The demo follows the browser language (Chinese or English). Replace the lights mechanic and its test with your first level.
+Open the URL printed by Vite. Tap, click or focus the button and press Space. The counter should cycle through 0 → 1 → 2 → 3 → 0. The demo and generated project files use English in every browser locale. The agent guides remain bilingual. Replace the lights mechanic and its test with your first level.
 
 ## Already have a game?
 

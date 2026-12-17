@@ -1,10 +1,6 @@
 # Current work
 
-Replace the input test with the first playable level and its tests. Record date, owner, scope, commands and devices, evidence, remaining gaps and next step below.
+The starter checks input, drawing and reset. Define the first level's goal, actions, win and loss conditions and retry behavior. Replace the lights example and its tests with that level.
 
-# 迭代记录
-
-起步版只检查输入、绘制和重置。下一步根据用户需求写明目标、操作、胜负、重试和第一关，替换 lights 示例及测试。
-
-| 日期及执行者 | 写入范围 | 验证命令和设备 | 结果及证据 | 未测项和下一步 |
+| Date and owner | Scope | Commands and devices | Results and evidence | Gaps and next step |
 | --- | --- | --- | --- | --- |

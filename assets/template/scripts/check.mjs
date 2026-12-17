@@ -6,6 +6,6 @@ for (const file of globSync(['src/**/*.js', 'scripts/**/*.mjs', 'tests/**/*.mjs'
   const code = readFileSync(file, 'utf8')
   if (file.startsWith('src/game/') &&
       /\b(window|document|localStorage|AudioContext|HTMLCanvasElement)\b|(?:from\s*|import\s*\(?\s*)['"][^'"]*\.\.\/(ui|audio|services|render|styles)\//.test(code)) {
-    throw Error('检查规则层的平台依赖 ' + file)
+    throw Error('Unexpected platform dependency in ' + file)
   }
 }

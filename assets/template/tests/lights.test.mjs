@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { advance } from '../src/game/lights.js'
 
-test('输入逐次点亮，全部点亮后可重置', () => {
+test('each input lights one lamp and the next input after the last lamp resets the counter', () => {
   let count = 0
   for (const expected of [1, 2, 3, 0]) {
     count = advance(count)

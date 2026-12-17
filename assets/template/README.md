@@ -1,9 +1,18 @@
 # Local development
 
-Use Node 24 and pnpm 11. Restore dependencies with `pnpm install --frozen-lockfile`, then run `pnpm dev`, `pnpm verify` and `pnpm preview`. For native builds restore mobile/ separately, run `pnpm build:mobile` from the root and sync from mobile/. Read [AGENTS.md](AGENTS.md) before editing. Keep LICENSE.starter.txt with the starter code.
+Use Node.js 24 and pnpm 11. Run these commands from the game directory.
 
-# 开发入口
+| Command | Purpose |
+| --- | --- |
+| `pnpm install --frozen-lockfile` | Restore dependencies from the lockfile |
+| `pnpm dev` | Start the development server |
+| `pnpm verify` | Check the source, run tests and build the game |
+| `pnpm preview` | Preview the production build |
 
-Node 24 和 pnpm 11。用 `pnpm install --frozen-lockfile` 恢复依赖，`pnpm dev` 本地开发，`pnpm verify` 检查、测试和构建，`pnpm preview` 预览构建。若有 mobile 目录，另在该目录执行一次冻结安装。
+Open the URL printed by Vite. Tap or click the button four times to light three lamps and reset the counter. For keyboard input, focus the button and press Space or Enter.
 
-[协作入口](AGENTS.md) · [项目技能](.agents/skills/game-starter/SKILL.md) · [视觉规范](DESIGN.md) · [当前任务](docs/roadmap/CURRENT.md) · [美术台账](docs/design/art-prompts.md)
+For native builds, restore dependencies separately in `mobile/`. Run `pnpm build:mobile` from the game root, then run `pnpm exec cap sync ios` or `pnpm exec cap sync android` from `mobile/`.
+
+Read [AGENTS.md](AGENTS.md) before editing. Keep LICENSE.starter.txt with the starter code.
+
+[Project skill](.agents/skills/game-starter/SKILL.md) · [Visual contract](DESIGN.md) · [Current work](docs/roadmap/CURRENT.md) · [Art log](docs/design/art-prompts.md)

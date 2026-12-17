@@ -37,6 +37,16 @@ function check(skills) {
   }
 }
 
+test('the game template stays in English independently of the agent guides', () => {
+  const assets = join(starter, 'assets')
+  for (const file of readdirSync(assets, { recursive: true, withFileTypes: true })) {
+    if (!file.isFile() || !/\.(?:html|css|m?js|md|json)$/.test(file.name)) continue
+    const path = join(file.parentPath, file.name)
+    assert.doesNotMatch(readFileSync(path, 'utf8'), /\p{Script=Han}/u, path)
+  }
+  assert.match(readFileSync(join(assets, 'index.html'), 'utf8'), /<html lang="en">/)
+})
+
 test('create, install packages, check, test and build without any sibling repositories', t => {
   const { root, skills, command } = setup(t)
   ok(command('create'))
