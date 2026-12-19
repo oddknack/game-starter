@@ -4,10 +4,10 @@ Use English or Chinese in issues and pull requests. Please describe the game set
 
 欢迎使用中英文提交问题或拉取请求。请写明环境、预期结果、实际结果和最短复现步骤。示例应移除凭据和私有游戏文件。
 
-1. Use Node 24 and pnpm 11. Fork, clone and change one behavior per branch. Use a new temporary folder for sample games.
-   使用 Node 24 和 pnpm 11。派生并克隆仓库，每个分支聚焦一项行为，在临时新目录验证示例。
-2. Run `node --test tests/*.test.mjs`. The integration tests fetch dependencies and remove their own temporary projects. Add a regression test for a bug fix.
-   执行上述测试。集成测试会下载依赖并清理自己创建的临时项目。修复问题时请补回归测试。
+1. Use Bun 1.5.0+ for the starter and Node 24 with pnpm 11 for the generated game. Fork, clone and change one behavior per branch. Use a new temporary folder for sample games.
+   脚手架使用 Bun 1.5.0+，生成的游戏使用 Node 24 和 pnpm 11。派生并克隆仓库，每个分支聚焦一项行为，在临时新目录验证示例。
+2. Run `bun install --frozen-lockfile` followed by `bun run verify`. The integration tests fetch dependencies and remove their own temporary projects. Add a regression test for a bug fix.
+   先按锁文件安装依赖，再执行上述测试。集成测试会下载依赖并清理自己创建的临时项目。修复问题时请补回归测试。
 3. Update both README and SKILL languages. Keep the game template in English and companion guides bilingual and confirm the generated files work without sibling repositories.
    游戏模板统一用英文，仓库 README、SKILL 和配套指南保留双语，验证生成结果不依赖同级仓库。
 4. Include commands, outcomes and untested platforms in the pull request. Only contribute material you may share under the project's MIT license.

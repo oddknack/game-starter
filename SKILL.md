@@ -15,14 +15,14 @@ Use the path to this skill as S. The default below assumes a user installation. 
 
 ```sh
 S="${CODEX_HOME:-$HOME/.codex}/skills/game-starter"
-node "$S/scripts/create.mjs" ./Moon-Post
+bun "$S/scripts/create.ts" ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
 
-Use Node 24 and pnpm 11. Start in an existing parent directory with a new game name. The CLI creates the project, installs dependencies and all eight companions, runs verification and optionally adds native targets. Use --ios, --android or both for native projects. On failure inspect the partial project and resume the failed step. Restore an existing lock with `pnpm install --frozen-lockfile`.
+Use Bun 1.5.0+ for the starter and Node 24 with pnpm 11 for the generated game. Start in an existing parent directory with a new game name. The CLI creates the project, installs dependencies and all eight companions, runs verification and optionally adds native targets. Use --ios, --android or both for native projects. On failure inspect the partial project and resume the failed step. Restore an existing lock with `pnpm install --frozen-lockfile`.
 
-For an existing package run `node "$S/scripts/install-skills.mjs" .` from the game root to fill missing skill folders offline. Existing folders stay intact. Review any flagged incomplete folders. For a new game, --skills /trusted/.agents prefers matching local skills, including their scripts. Check rights and contents before distributing a custom copy.
+For an existing package run `bun "$S/scripts/install-skills.ts" .` from the game root to fill missing skill folders offline. Existing folders stay intact. Review any flagged incomplete folders. For a new game, --skills /trusted/.agents prefers matching local skills, including their scripts. Check rights and contents before distributing a custom copy.
 
 ## Choose the delivery path
 
@@ -66,7 +66,7 @@ This optional external CLI and credentials are supplied separately. Check its he
 ```
 
 ```sh
-node ../generate-image/generate.mjs --model gpt-image-2.6-sunburst \
+bun --no-env-file ../generate-image/generate.ts --model gpt-image-2.6-sunburst \
   --jobs docs/assets/images/jobs/seed.json --ids seed_token_v1 --use-refs \
   --folder docs/assets/images/inbox --count 1 --max-images 1 --dry-run
 ```

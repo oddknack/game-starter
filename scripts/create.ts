@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { install, starter as skill } from './skills.mjs'
+import { install, starter as skill } from './skills.ts'
 import { parseArgs } from 'node:util'
 
 const { values, positionals } = parseArgs({
@@ -12,7 +12,7 @@ const { values, positionals } = parseArgs({
     help: { type: 'boolean', short: 'h' },
   },
 })
-const usage = 'node scripts/create.mjs ./My-Game [--ios] [--android] [--skills /path/to/.agents]'
+const usage = 'bun scripts/create.ts ./My-Game [--ios] [--android] [--skills /path/to/.agents]'
 if (values.help) {
   console.log(usage)
   process.exit(0)
@@ -25,9 +25,11 @@ if (!/^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$/.test(name)) {
 }
 if (existsSync(root)) throw Error('Destination exists. 目标已存在，保留原状。请改用新目录或直接接手现有项目。')
 const slug = name.toLowerCase()
-const platforms = ['ios', 'android'].filter(key => values[key])
-if (Number(process.versions.node.split('.')[0]) < 24) throw Error('Requires Node 24+. 本模板需要 Node 24+')
-function pnpm(cwd, ...args) {
+const platforms = (['ios', 'android'] as const).filter(key => values[key])
+// Validate the game's runtime, independently of the Bun process running this CLI.
+const node = spawnSync('node', ['-p', 'process.versions.node'], { encoding: 'utf8' })
+if (node.status !== 0 || Number(node.stdout.split('.')[0]) < 24) throw Error('Requires Node 24+. 本模板需要 Node 24+')
+function pnpm(cwd: string, ...args: string[]) {
   const run = spawnSync('pnpm', args, { cwd, stdio: 'inherit' })
   if (run.error) throw run.error
   if (run.status !== 0) throw Error('Command failed / 在 ' + cwd + ' 执行 pnpm ' + args.join(' ') + ' 失败，修复后从该步继续。')
@@ -35,7 +37,7 @@ function pnpm(cwd, ...args) {
 const version = spawnSync('pnpm', ['--version'], { cwd: dirname(root), encoding: 'utf8' }).stdout?.trim()
 if (!version || !/^11\.\d+\.\d+$/.test(version)) throw Error('Requires pnpm 11. 请先在工作区启用 pnpm 11')
 const base = { private: true, version: '0.1.0', packageManager: 'pnpm@' + version }
-function put(file, data) {
+function put(file: string, data: string | object) {
   writeFileSync(join(root, file), typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
 }
 

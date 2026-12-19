@@ -1,0 +1,16 @@
+{
+  "name": "game-starter",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": { "bun": ">=1.5.0" },
+  "scripts": {
+    "check": "bun --bun tsc --noEmit",
+    "test": "bun test --timeout 180000 ./tests/*.test.ts",
+    "verify": "bun run check && bun run test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "typescript": "7.0.2"
+  }
+}

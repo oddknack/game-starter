@@ -6,18 +6,18 @@ export const starter = fileURLToPath(new URL('../', import.meta.url))
 export const names = ['game-design', 'level-design', 'puzzle', 'game-ui-and-hud',
   'create-game-assets', 'game-feel', 'audio-design', 'ego-browser']
 
-function directory(path) {
+function directory(path: string) {
   if (!existsSync(path)) mkdirSync(path)
   if (!lstatSync(path).isDirectory()) throw Error('Expected a real directory / 需要真实目录 ' + path)
 }
 
-function valid(file, id) {
+function valid(file: string, id: string) {
   if (!existsSync(file) || !lstatSync(file).isFile()) return false
   const header = readFileSync(file, 'utf8').split(/^---\s*$/m)[1] ?? ''
   return header.split(/\r?\n/).some(line => line.trim() === 'name: ' + id) && /^description:\s*\S/m.test(header)
 }
 
-export function install(root, custom) {
+export function install(root: string, custom?: string) {
   const agents = join(root, '.agents')
   const target = join(agents, 'skills')
   const source = custom && resolve(custom)
@@ -29,9 +29,9 @@ export function install(root, custom) {
   }
   directory(agents)
   directory(target)
-  const invalid = []
+  const invalid: string[] = []
   let count = 0
-  function copyOnce(id, copy) {
+  function copyOnce(id: string, copy: (destination: string) => void) {
     const dest = join(target, id)
     if (existsSync(dest)) {
       if (!lstatSync(dest).isDirectory() || !valid(join(dest, 'SKILL.md'), id)) invalid.push(id)

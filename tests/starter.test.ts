@@ -1,21 +1,21 @@
-import test from 'node:test'
+import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { starter } from '../scripts/skills.mjs'
+import { starter } from '../scripts/skills.ts'
 
 const expected = ['audio-design', 'create-game-assets', 'ego-browser', 'game-design', 'game-feel',
   'game-starter', 'game-ui-and-hud', 'level-design', 'puzzle']
 
-function setup(t) {
+function setup(t: TestContext) {
   const parent = mkdtempSync(join(tmpdir(), 'game starter-'))
   t.after(() => rmSync(parent, { recursive: true, force: true }))
   const root = join(parent, 'New-Game')
   const skills = join(root, '.agents', 'skills')
-  const command = (script, ...args) => spawnSync(process.execPath,
-    [join(starter, 'scripts', script + '.mjs'), root, ...args], { cwd: parent, encoding: 'utf8' })
+  const command = (script: string, ...args: string[]) => spawnSync(process.execPath,
+    [join(starter, 'scripts', script + '.ts'), root, ...args], { cwd: parent, encoding: 'utf8' })
   function existing() {
     mkdirSync(root)
     writeFileSync(join(root, 'package.json'), '{}')
@@ -23,11 +23,11 @@ function setup(t) {
   return { parent, root, skills, command, existing }
 }
 
-function ok(run) {
+function ok(run: import('node:child_process').SpawnSyncReturns<string>) {
   assert.equal(run.status, 0, run.stdout + run.stderr)
 }
 
-function check(skills) {
+function check(skills: string) {
   assert.deepEqual(readdirSync(skills).sort(), expected)
   for (const id of expected) {
     const text = readFileSync(join(skills, id, 'SKILL.md'), 'utf8')
@@ -54,6 +54,11 @@ test('create, install packages, check, test and build without any sibling reposi
   for (const file of ['README.md', 'AGENTS.md']) {
     assert.ok(readFileSync(join(root, file), 'utf8').includes('.agents/skills/game-starter/SKILL.md'))
   }
+  const game = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+  assert.match(game.packageManager, /^pnpm@11\./)
+  assert.equal(game.scripts.build, 'vite build')
+  assert.match(game.scripts.test, /^node --test /)
+  assert.ok(!existsSync(join(root, 'bun.lock')))
   assert.ok(existsSync(join(root, 'pnpm-lock.yaml')))
   assert.ok(existsSync(join(root, 'dist/index.html')))
   assert.ok(!existsSync(join(root, 'mobile')))

@@ -8,11 +8,11 @@
 
 ## 快速开始
 
-准备 Node.js 24、pnpm 11 和 Git。首次安装需要能访问 npm 仓库。进入存放项目的父目录，下面会生成两个同级文件夹。
+脚手架使用 Bun 1.5.0+。请安装 Git 以及游戏模板使用的 Node.js 24、pnpm 11 和 Vite（随游戏依赖安装）。首次安装需要能访问 npm 仓库。进入存放项目的父目录，下面会生成两个同级文件夹。
 
 ```sh
 git clone https://github.com/oddknack/game-starter.git
-node game-starter/scripts/create.mjs ./Moon-Post
+bun game-starter/scripts/create.ts ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
@@ -24,7 +24,7 @@ pnpm dev
 如果原项目只有 starter，在两个目录所在的父目录运行下列命令。把 My-Game 换成含 package.json 的游戏目录。
 
 ```sh
-node game-starter/scripts/install-skills.mjs ./My-Game
+bun game-starter/scripts/install-skills.ts ./My-Game
 ```
 
 补装可离线重复执行，只写 .agents/。已有技能保留原样。使用旧名称的项目会沿用旧目录，避免重复安装或破坏已有链接。目录不完整时会提示检查。新建命令拒绝覆盖已有项目。
@@ -53,6 +53,6 @@ Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义
 - 新建时添加 `--ios`、`--android` 或两者，创建独立 mobile/ 依赖并同步原生工程。发行前替换示例调试标识。编译与签名要另行准备[原生工具链](https://capacitorjs.com/docs/getting-started/environment-setup)。
 - `--skills /可信项目/.agents` 优先使用同名自定义技能，缺少的项目由内置指南补齐。使用前检查脚本、素材与许可证。兼容旧参数 `--puzzle`，现在默认包含解谜技能。
 - 游戏目录内用 `pnpm verify` 检查、测试和构建，`pnpm preview` 试玩。原生同步先执行 `pnpm build:mobile`，再进入 mobile/ 运行 `pnpm exec cap sync ios` 或对应 Android 命令。
-- 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `node --test tests/*.test.mjs`。
+- 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `bun run verify`。
 
 脚手架与原创技能使用 [MIT 许可证](LICENSE)。分发脚手架代码时请保留许可声明。外部依赖、自备素材和第三方服务遵循各自条款。
