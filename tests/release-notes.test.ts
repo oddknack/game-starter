@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { previousRelease, summary } from '../.github/commit-notes.mjs'
+import { previousRelease, summary } from '../.github/commit-notes.ts'
 
 test('compare with the closest earlier stable release, including a double-digit patch', () => {
   const tags = ['v0.2.0', 'v0.1.10', 'v0.1.11-rc.1', 'v0.1.9', 'v0.1.11', 'unrelated']

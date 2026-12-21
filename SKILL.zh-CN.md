@@ -27,12 +27,12 @@ S="${CODEX_HOME:-$HOME/.codex}/skills/game-starter"
 # 也可设为解压后的绝对路径
 node -v
 pnpm -v
-node "$S/scripts/create.mjs" ./Moon-Post
+bun "$S/scripts/create.ts" ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
 
-- 示例名换成新项目名，目录以英文字母开头，可含数字和连字符。脚本要求父目录已存在，目标目录尚不存在。模板基线为 Node 24、pnpm 11、Vite 8.4.2、Capacitor 9.2.0。缺 pnpm 时可用 `npm exec --yes --package=pnpm@11.5.1 -- node "$S/scripts/create.mjs" ./Moon-Post` 临时提供命令。已有版本管理器优先沿用。
+- 示例名换成新项目名，目录以英文字母开头，可含数字和连字符。脚本要求父目录已存在，目标目录尚不存在。脚手架使用 Bun 1.5.0+。游戏模板基线为 Node 24、pnpm 11、Vite 8.4.2、Capacitor 9.2.0。缺 pnpm 时可用 `npm exec --yes --package=pnpm@11.5.1 -- bun "$S/scripts/create.ts" ./Moon-Post` 临时提供命令。已有版本管理器优先沿用。
 - 默认只建 H5。需要原生调试时首次调用加 `--ios`、`--android` 或两者。八项配套技能默认全部安装。使用可信自定义来源可加 `--skills /绝对路径/.agents`，同名技能会优先从该目录复制，发布前核对其内容与许可。脚本会安装、生成锁文件、执行 verify，并按选择添加和同步原生平台。用终端实际输出的本地地址试玩。
 - 已有目录不要重跑创建器。安装失败时保留现场，在相应目录修复后续跑中断步骤。已提交锁文件的项目先用 `pnpm install --frozen-lockfile`，mobile/ 有独立锁时在其中再执行一次。新增包写明用途，运行时库与开发工具分开，避免混用包管理器。
 - 创建结果含输入自检页、规则示例及测试、AGENTS.md、DESIGN.md、技能副本与素材台账。自检页只能验证点亮与重置。用户要求游戏时，继续替换 lights 示例及其测试，做出目标玩法、首关、结算和再次游玩。
@@ -41,7 +41,7 @@ pnpm dev
 
 ## 3. 配套技能装在哪里
 
-在已有项目根目录执行 `node "$S/scripts/install-skills.mjs" .` 可离线补齐缺失技能。脚本只写入 .agents/，已有技能保留原样，异常目录会报错。按任务阅读 `.agents/skills/<名称>/SKILL.md`。
+在已有项目根目录执行 `bun "$S/scripts/install-skills.ts" .` 可离线补齐缺失技能。脚本只写入 .agents/，已有技能保留原样，异常目录会报错。按任务阅读 `.agents/skills/<名称>/SKILL.md`。
 
 | 工作 | 读取的技能 |
 | --- | --- |
@@ -92,7 +92,7 @@ mobile/                    可选，原生依赖、配置与平台工程
 
 ## 6. Gen-image 静图流水线
 
-游戏根目录旁放置 `generate-image/generate.mjs` 及配套模块。它是独立 Node CLI。优先使用真实目录，软链接入口可能导致 CLI 静默退出。先看工具 README 和 `node ../generate-image/generate.mjs --help`。若只有工具压缩包，检查目录后解压到独立位置。密钥只留在工具私有配置中，勿输出、复制进项目或写入 VITE_ 变量。缺工具或凭据时继续做占位、交互、台账和可执行的预览准备。
+游戏根目录旁放置 `generate-image/generate.ts` 及配套模块。它是独立 Bun CLI。优先使用真实目录，软链接入口可能导致 CLI 静默退出。先看工具 README 和 `bun --no-env-file ../generate-image/generate.ts --help`。若只有工具压缩包，检查目录后解压到独立位置。密钥只留在工具私有配置中，勿输出、复制进项目或写入 VITE_ 变量。缺工具或凭据时继续做占位、交互、台账和可执行的预览准备。
 
 1. 提交前把共享约束与单张差异写入 docs/design/art-prompts.md，把任务写入 docs/assets/images/jobs/seed.json，在 assets/asset-manifest.json 登记相同 ID、来源、模型、用途、目标显示尺寸、参考图、提示词路径、状态和权利信息。沿用已有清单结构。
 2. 下面仅示范一张基准道具。替换为本作描述。后续变体用 `"refs":["references/seed.png"]`，对应 docs/assets/images/references/seed.png。工具以 jobs 文件夹的上一级解析 refs。批量调用带 --use-refs，显式 --ids 会选中指定 ID，即使状态不为 todo。
@@ -110,7 +110,7 @@ mobile/                    可选，原生依赖、配置与平台工程
 3. 在游戏根目录预览。示例模型需按服务商支持情况核对，通过 --model 显式传入。核对任务数、输出路径、尺寸、参考图、提示词和状态，应看到 would-submit 或已有任务状态。无输出或缺图跳过不能算通过。
 
 ```sh
-node ../generate-image/generate.mjs --model gpt-image-2.6-sunburst \
+bun --no-env-file ../generate-image/generate.ts --model gpt-image-2.6-sunburst \
   --jobs docs/assets/images/jobs/seed.json --ids seed_token_v1 --use-refs \
   --folder docs/assets/images/inbox --count 1 --max-images 1 --dry-run
 ```

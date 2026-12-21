@@ -24,6 +24,12 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+
+      # Integration tests build a real Node + Vite game in a temporary directory.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -44,7 +50,7 @@ jobs:
           fi
 
       - name: Test project creation, builds and release notes
-        run: node --test tests/*.test.mjs
+        run: bun run verify
 
       - name: Package and verify the starter
         run: |
@@ -59,7 +65,7 @@ jobs:
         if: steps.version.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node .github/commit-notes.mjs > "$RUNNER_TEMP/package/commits.md"
+        run: bun .github/commit-notes.ts > "$RUNNER_TEMP/package/commits.md"
 
       - name: Upload release package
         if: steps.version.outputs.tag != ''

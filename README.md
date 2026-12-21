@@ -8,11 +8,11 @@ The starter includes eight original bilingual companion guides. A fresh clone wo
 
 ## Quick start
 
-Use Node.js 24, pnpm 11 and Git. The first project install needs npm registry access. Run from a parent directory that will hold the starter and the game side by side.
+Use Bun 1.5.0+ for the starter. The generated game uses Node.js 24, pnpm 11 and Vite. Install Git before cloning. The first project install needs npm registry access. Run from a parent directory that will hold the starter and the game side by side.
 
 ```sh
 git clone https://github.com/oddknack/game-starter.git
-node game-starter/scripts/create.mjs ./Moon-Post
+bun game-starter/scripts/create.ts ./Moon-Post
 cd Moon-Post
 pnpm dev
 ```
@@ -24,7 +24,7 @@ Open the URL printed by Vite. Tap, click or focus the button and press Space. Th
 If the project only has the starter, run this from the parent directory with both folders present. Substitute the path to the game containing package.json.
 
 ```sh
-node game-starter/scripts/install-skills.mjs ./My-Game
+bun game-starter/scripts/install-skills.ts ./My-Game
 ```
 
 This offline command writes only under .agents/. It preserves existing skill folders and reports incomplete ones for review. If the starter uses its previous name, the installer reuses that folder to keep local links working. You can run it repeatedly. The initial creator refuses an existing destination.
@@ -50,9 +50,11 @@ For Codex, place the complete repository in `~/.codex/skills/game-starter` or yo
 ## Options and verification
 
 - Use a new folder name starting with a letter. Letters, digits and single hyphens between words are supported.
-- Add `--ios`, `--android` or both to create.mjs for standalone mobile/ dependencies and native sync. Replace the sample debug ID before distribution. For compilation and signing, set up the [native toolchain](https://capacitorjs.com/docs/getting-started/environment-setup).
+- Add `--ios`, `--android` or both to create.ts for standalone mobile/ dependencies and native sync. Replace the sample debug ID before distribution. For compilation and signing, set up the [native toolchain](https://capacitorjs.com/docs/getting-started/environment-setup).
 - Supply `--skills /trusted/project/.agents` to prefer matching custom skills. Review their scripts, assets and licenses first. Missing entries use the bundled guides. Legacy `--puzzle` is accepted. Puzzle is included by default.
 - In a generated game run `pnpm verify` for checks, tests and production build, then `pnpm preview`. Use `pnpm build:mobile` before running `pnpm exec cap sync ios` or its Android equivalent inside mobile/.
-- Record device and browser checks separately. For starter development run `node --test tests/*.test.mjs` in this repository.
+- Record device and browser checks separately. For starter development run `bun run verify` in this repository.
 
 The starter and its original guides use the [MIT License](LICENSE). Keep the included notice when redistributing starter code. Separately installed dependencies, user assets and external services have their own terms.
+
+Project creation lives in `src/project`, Capacitor setup in `src/mobile` and bundled skill installation in `src/skills`. Keep `src/` with `scripts/` when copying the starter.
