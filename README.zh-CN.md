@@ -56,3 +56,5 @@ Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义
 - 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `bun run verify`。
 
 脚手架与原创技能使用 [MIT 许可证](LICENSE)。分发脚手架代码时请保留许可声明。外部依赖、自备素材和第三方服务遵循各自条款。
+
+项目创建、Capacitor 配置和技能安装分别位于 `src/project`、`src/mobile`、`src/skills`。手动复制脚手架时请一并保留 `src/` 和 `scripts/`。

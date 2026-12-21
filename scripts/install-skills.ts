@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { install } from './skills.ts'
+import { install } from '../src/skills/install.ts'
 
 const args = process.argv.slice(2)
 if (args.length !== 1 || args[0].startsWith('-')) {

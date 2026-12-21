@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { starter } from '../scripts/skills.ts'
+import { starter } from '../src/skills/install.ts'
 
 const expected = ['audio-design', 'create-game-assets', 'ego-browser', 'game-design', 'game-feel',
   'game-starter', 'game-ui-and-hud', 'level-design', 'puzzle']
@@ -128,4 +128,14 @@ test('repair a project created before the rename without duplicating its starter
   assert.equal(readFileSync(join(legacy, 'SKILL.md'), 'utf8'), original)
   assert.equal(readdirSync(skills).length, 9)
   assert.ok(!existsSync(join(skills, 'game-starter')))
+})
+
+test('installed starter can run without the original checkout', t => {
+  const { existing, command, skills, parent } = setup(t)
+  existing()
+  ok(command('install-skills'))
+  const bundled = join(skills, 'game-starter', 'scripts')
+  for (const script of ['create', 'install-skills']) {
+    ok(spawnSync(process.execPath, [join(bundled, script + '.ts'), '--help'], { cwd: parent, encoding: 'utf8' }))
+  }
 })

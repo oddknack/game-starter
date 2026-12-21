@@ -56,3 +56,5 @@ For Codex, place the complete repository in `~/.codex/skills/game-starter` or yo
 - Record device and browser checks separately. For starter development run `bun run verify` in this repository.
 
 The starter and its original guides use the [MIT License](LICENSE). Keep the included notice when redistributing starter code. Separately installed dependencies, user assets and external services have their own terms.
+
+Project creation lives in `src/project`, Capacitor setup in `src/mobile` and bundled skill installation in `src/skills`. Keep `src/` with `scripts/` when copying the starter.
