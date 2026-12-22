@@ -84,13 +84,14 @@ export function createProject(
     scripts: {
       dev: 'vite',
       preview: 'vite preview',
-      check: 'node scripts/check.mjs',
-      test: 'node --test "tests/*.test.mjs"',
+      typecheck: 'tsc --noEmit && tsc -p tsconfig.game.json --noEmit',
+      check: 'pnpm typecheck && node scripts/check.ts',
+      test: 'node --test "tests/**/*.test.ts"',
       build: 'vite build',
       verify: 'pnpm check && pnpm test && pnpm build',
       ...(platforms.length ? { 'build:mobile': 'vite build --outDir mobile/www' } : {}),
     },
-    devDependencies: { vite: '8.4.2' },
+    devDependencies: { '@types/node': '^24.0.0', typescript: '5.9.3', vite: '8.4.2' },
   })
   install(root, values.skills)
   pnpm(root, 'install')

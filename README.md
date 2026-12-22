@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Agent guide](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-Build a portrait 2D game with JavaScript, Canvas and Vite. One command creates a working input demo, installs dependencies, runs tests, produces a Web build and installs **nine project skills**. Add iOS or Android with Capacitor when needed.
+Build a portrait 2D game with strict TypeScript, Canvas and Vite. One command creates a working input demo, installs dependencies, runs tests, produces a Web build and installs **eleven project skills**. Add iOS or Android with Capacitor when needed.
 
-The starter includes eight original bilingual companion guides. A fresh clone works without any other game repository. Skills are Markdown instructions for an agent. Browser binaries, native SDKs, image generation services and credentials are separate.
+The starter includes eight original bilingual game guides and two TypeScript guides adapted from [pstack](https://github.com/backnotprop/pstack/tree/8dc8b6a4d148e04599f0f09ea5043e7a8f87a343/skills) under MIT. Generated AGENTS.md requires both type-system discipline and TypeScript best practices. The game checks types, layer boundaries and runtime cycles without file-length limits. A fresh clone works without any other game repository. Skills are Markdown instructions for an agent. Browser binaries, native SDKs, image generation services and credentials are separate.
 
 ## Quick start
 
@@ -27,13 +27,15 @@ If the project only has the starter, run this from the parent directory with bot
 bun game-starter/scripts/install-skills.ts ./My-Game
 ```
 
-This offline command writes only under .agents/. It preserves existing skill folders and reports incomplete ones for review. If the starter uses its previous name, the installer reuses that folder to keep local links working. You can run it repeatedly. The initial creator refuses an existing destination.
+This offline command writes only under .agents/. It preserves existing skill folders and reports incomplete ones for review. You can run it repeatedly. The initial creator refuses an existing destination.
 
 ## What is installed?
 
 | Folder in .agents/skills | Use it for |
 | --- | --- |
 | [game-starter](SKILL.md) | Project setup, architecture, delivery and verification |
+| [principle-type-system-discipline](companions/principle-type-system-discipline.md) | Model valid states and parse external data |
+| [typescript-best-practices](companions/typescript-best-practices.md) | Strict TypeScript and module boundaries |
 | [game-design](companions/game-design.md) | Goals, feedback and onboarding |
 | [level-design](companions/level-design.md) | Routes and pacing |
 | [puzzle](companions/puzzle.md) | Solvers, replay and undo |
@@ -51,7 +53,7 @@ For Codex, place the complete repository in `~/.codex/skills/game-starter` or yo
 
 - Use a new folder name starting with a letter. Letters, digits and single hyphens between words are supported.
 - Add `--ios`, `--android` or both to create.ts for standalone mobile/ dependencies and native sync. Replace the sample debug ID before distribution. For compilation and signing, set up the [native toolchain](https://capacitorjs.com/docs/getting-started/environment-setup).
-- Supply `--skills /trusted/project/.agents` to prefer matching custom skills. Review their scripts, assets and licenses first. Missing entries use the bundled guides. Legacy `--puzzle` is accepted. Puzzle is included by default.
+- Supply `--skills /trusted/project/.agents` to prefer matching custom skills. Review their scripts, assets and licenses first. Missing entries use the bundled guides. Puzzle is included by default.
 - In a generated game run `pnpm verify` for checks, tests and production build, then `pnpm preview`. Use `pnpm build:mobile` before running `pnpm exec cap sync ios` or its Android equivalent inside mobile/.
 - Record device and browser checks separately. For starter development run `bun run verify` in this repository.
 

@@ -14,7 +14,7 @@
 
 | 目标 | 技术选择 | 何时调整 |
 | --- | --- | --- |
-| 可分享网页、itch 试玩、轻量 2D 原型 | 原生 JS ESM + Vite，Canvas 负责场景，DOM/CSS 负责控件。纯格子也可只用 DOM | 先测首屏、触控、资源路径和帧耗 |
+| 可分享网页、itch 试玩、轻量 2D 原型 | 严格模式 TypeScript ESM + Vite，Canvas 负责场景，DOM/CSS 负责控件。纯格子也可只用 DOM | 先测首屏、触控、资源路径和帧耗 |
 | 同一玩法要跑 iOS 或 Android | 保留 Web 规则和渲染，在 mobile/ 单独接 Capacitor，只装目标平台 | WebView 中用最忙关卡测冷启动、15 分钟持续性能、音频中断、离线与内存 |
 | 重 3D、依赖引擎物理，或实测 WebView 优化后仍达不到目标 | 评估 Godot 等引擎，用同一小场景比较性能、包体和维护成本 | 已有 Godot 主工程继续走原生导出 |
 
@@ -33,7 +33,7 @@ pnpm dev
 ```
 
 - 示例名换成新项目名，目录以英文字母开头，可含数字和连字符。脚本要求父目录已存在，目标目录尚不存在。脚手架使用 Bun 1.5.0+。游戏模板基线为 Node 24、pnpm 11、Vite 8.4.2、Capacitor 9.2.0。缺 pnpm 时可用 `npm exec --yes --package=pnpm@11.5.1 -- bun "$S/scripts/create.ts" ./Moon-Post` 临时提供命令。已有版本管理器优先沿用。
-- 默认只建 H5。需要原生调试时首次调用加 `--ios`、`--android` 或两者。八项配套技能默认全部安装。使用可信自定义来源可加 `--skills /绝对路径/.agents`，同名技能会优先从该目录复制，发布前核对其内容与许可。脚本会安装、生成锁文件、执行 verify，并按选择添加和同步原生平台。用终端实际输出的本地地址试玩。
+- 默认只建 H5。需要原生调试时首次调用加 `--ios`、`--android` 或两者。默认安装全部十项配套技能，加上 game-starter 共 11 项。使用可信自定义来源可加 `--skills /绝对路径/.agents`，同名技能会优先从该目录复制，发布前核对其内容与许可。脚本会安装、生成锁文件、执行 verify，并按选择添加和同步原生平台。用终端实际输出的本地地址试玩。
 - 已有目录不要重跑创建器。安装失败时保留现场，在相应目录修复后续跑中断步骤。已提交锁文件的项目先用 `pnpm install --frozen-lockfile`，mobile/ 有独立锁时在其中再执行一次。新增包写明用途，运行时库与开发工具分开，避免混用包管理器。
 - 创建结果含输入自检页、规则示例及测试、AGENTS.md、DESIGN.md、技能副本与素材台账。自检页只能验证点亮与重置。用户要求游戏时，继续替换 lights 示例及其测试，做出目标玩法、首关、结算和再次游玩。
 
@@ -45,6 +45,8 @@ pnpm dev
 
 | 工作 | 读取的技能 |
 | --- | --- |
+| 类型建模、状态约束和边界校验，优先阅读 | principle-type-system-discipline |
+| 编写、审查 TypeScript 前接着阅读 | typescript-best-practices |
 | 核心循环、规则、教学、反馈 | game-design |
 | 路线、关卡节奏、难度递进 | level-design |
 | 格子求解、撤销、可解性与难度曲线 | puzzle |
@@ -54,13 +56,16 @@ pnpm dev
 | SFX、BGM、音量与中断 | audio-design |
 | 浏览器实玩与截图 | ego-browser |
 
-八份双语技能为本项目编写的独立指南。浏览器、原生工具链与 Gen-image CLI 需单独提供。使用 ego-browser 时先运行 `ego-browser skill`，缺失时按实际环境选择其他可用的浏览器并记录。
+八份双语游戏技能为本项目编写的独立指南，另外两份 TypeScript 技能保留上游 MIT 许可和参考资料。浏览器、原生工具链与 Gen-image CLI 需单独提供。使用 ego-browser 时先运行 `ego-browser skill`，缺失时按实际环境选择其他可用的浏览器并记录。
 
-## 4. JavaScript 文件落位和依赖方向
+## 4. TypeScript 文件落位和依赖方向
+
+新项目默认启用 strict，运行时、测试、工具和 Vite 配置都使用 TypeScript。按职责、状态所有权与依赖方向分层。每个功能独立演进时再拆子目录，文件行数只用于提示审查。禁止压行、编号切片和大杂烩入口。用可辨识联合描述动作与事件，穷尽分支，存档及外部数据从 unknown 开始校验。执行 pnpm check 检查类型、纯规则层和模块依赖。补装技能时保留旧项目原有技术栈。
 
 ```text
 index.html                 文档、视口、挂载点和模块入口
-src/app.js                 启动、场景切换、输入调度、销毁
+src/main.ts                仅启动和引入样式
+src/app/                   场景切换、输入调度、生命周期与销毁
 src/game/                  纯规则、关卡、状态、胜负、种子随机、回放
 src/render/                Canvas 绘制、镜头、坐标换算、贴图缓存
 src/ui/                    HUD、按钮、菜单、弹窗和焦点管理
@@ -68,12 +73,12 @@ src/audio/                 音频解锁、混音、音乐和音效
 src/services/              存档、语言、分享、原生桥、埋点等外部能力
 src/styles/                tokens.css、公共控件、按场景拆分的样式
 assets/  public/  i18n/    参与打包的资源、原样发布文件、语言表
-scripts/  tests/           构建与校验工具、独立 *.test.mjs
+scripts/  tests/           构建与校验工具、独立 *.test.ts
 docs/                      玩法、素材作业、迭代证据
 mobile/                    可选，原生依赖、配置与平台工程
 ```
 
-- 应用入口把输入映射为 action。规则层用 `step(state, action) → {state, events}` 表达结果。渲染读取状态，音频与提示消费一次性事件。禁止业务模块反向导入 app.js，规则层不读 DOM、Canvas、时间、存储或原生 SDK。相同初始状态和输入序列应可重放。
+- 应用入口把输入映射为 action。规则层用 `step(state, action) → {state, events}` 表达结果。渲染读取状态，音频与提示消费一次性事件。禁止业务模块反向导入 src/main.ts 或 src/app/，规则层不读 DOM、Canvas、时间、存储或原生 SDK。相同初始状态和输入序列应可重放。
 - 回合制只在行动时推进。实时游戏固定逻辑步长，用 requestAnimationFrame 绘制，限制补帧次数。切后台暂停并清理按键状态，回来重置时钟。触控和鼠标统一 Pointer Events，处理 pointercancel。按实际画布矩形把屏幕坐标映射到逻辑坐标，绘图倍率与命中计算分离。
 - 用 ES 模块和具名导出，文件按职责拆分，业务文件用 kebab-case，函数用动词。根目录只留入口、配置和顶层文档。文本用 textContent，本地化集中管理。存档按游戏隔离 key，带版本和迁移测试，损坏时保留原数据。重试、连点、恢复前台不得重复结算。
 - 用静态 import 或 `new URL('../../assets/hero.webp', import.meta.url)` 从 src/render/ 引用素材。嵌套部署和原生包使用 [Vite 相对路径](https://vite.dev/guide/build.html#relative-base)。检查生产构建无丢图。public/ 不放原画、密钥、任务回执或未发布内容。dist/ 与 mobile/www/ 由构建生成。

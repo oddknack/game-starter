@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 export const starter = fileURLToPath(new URL('../../', import.meta.url))
 export const names = [
+  'principle-type-system-discipline',
+  'typescript-best-practices',
   'game-design',
   'level-design',
   'puzzle',
@@ -40,6 +42,14 @@ export function install(root: string, custom?: string) {
     if (!valid(join(starter, 'companions', id + '.md'), id))
       throw Error('Invalid bundle / 技能包不完整 ' + id)
   }
+  for (const asset of [
+    'typescript-best-practices/references/patterns.md',
+    'typescript-best-practices/LICENSE',
+    'principle-type-system-discipline/LICENSE',
+  ]) {
+    if (!existsSync(join(starter, 'companions/resources', asset)))
+      throw Error('Missing bundled skill resource / 缺少技能资源 ' + asset)
+  }
   directory(agents)
   directory(target)
   const invalid: string[] = []
@@ -56,12 +66,7 @@ export function install(root: string, custom?: string) {
     count++
     console.log('add / 添加', id)
   }
-  // Keep existing projects' local skill links and user edits intact.
-  const legacy = 'oddknack-game-starter'
-  const starterId =
-    !existsSync(join(target, 'game-starter')) && existsSync(join(target, legacy))
-      ? legacy
-      : 'game-starter'
+  const starterId = 'game-starter'
   copyOnce(starterId, (dest) => {
     for (const part of [
       'SKILL.md',
@@ -82,6 +87,8 @@ export function install(root: string, custom?: string) {
       if (folder && valid(join(folder, 'SKILL.md'), id)) {
         cpSync(folder, dest, { recursive: true })
       } else {
+        const resources = join(starter, 'companions', 'resources', id)
+        if (existsSync(resources)) cpSync(resources, dest, { recursive: true })
         writeFileSync(join(dest, 'SKILL.md'), readFileSync(join(starter, 'companions', id + '.md')))
       }
     })
@@ -96,5 +103,5 @@ export function install(root: string, custom?: string) {
   }
   if (invalid.length)
     throw Error('Check preserved folders / 请检查保留的异常目录 ' + invalid.join(', '))
-  console.log('Skills / 技能 9 · added / 新增 ' + count + ' · ' + target)
+  console.log(`Skills / 技能 ${names.length + 1} · added / 新增 ${count} · ${target}`)
 }

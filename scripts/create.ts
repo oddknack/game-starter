@@ -7,7 +7,6 @@ const { values, positionals } = parseArgs({
   options: {
     ios: { type: 'boolean' },
     android: { type: 'boolean' },
-    puzzle: { type: 'boolean' },
     skills: { type: 'string' },
     help: { type: 'boolean', short: 'h' },
   },

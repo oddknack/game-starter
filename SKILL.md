@@ -1,6 +1,6 @@
 ---
 name: game-starter
-description: Scaffold a mobile JavaScript game, repair missing project skills, decide when to add Capacitor and validate the first playable level. 创建竖屏小游戏、补装项目技能、选型和验证首关。
+description: Scaffold a mobile game with strict TypeScript, repair missing project skills, decide when to add Capacitor and validate the first playable level. 使用严格模式 TypeScript 创建竖屏小游戏、补装项目技能、选型和验证首关。
 ---
 
 # Game Starter
@@ -20,13 +20,13 @@ cd Moon-Post
 pnpm dev
 ```
 
-Use Bun 1.5.0+ for the starter and Node 24 with pnpm 11 for the generated game. Start in an existing parent directory with a new game name. The CLI creates the project, installs dependencies and all eight companions, runs verification and optionally adds native targets. Use --ios, --android or both for native projects. On failure inspect the partial project and resume the failed step. Restore an existing lock with `pnpm install --frozen-lockfile`.
+Use Bun 1.5.0+ for the starter and Node 24 with pnpm 11 for the generated game. Start in an existing parent directory with a new game name. The CLI creates the project, installs dependencies and all ten companions, runs verification and optionally adds native targets. Use --ios, --android or both for native projects. On failure inspect the partial project and resume the failed step. Restore an existing lock with `pnpm install --frozen-lockfile`.
 
 For an existing package run `bun "$S/scripts/install-skills.ts" .` from the game root to fill missing skill folders offline. Existing folders stay intact. Review any flagged incomplete folders. For a new game, --skills /trusted/.agents prefers matching local skills, including their scripts. Check rights and contents before distributing a custom copy.
 
 ## Choose the delivery path
 
-- Default to a portrait Web game with vanilla ES modules, Vite, Canvas for the scene and DOM/CSS for controls. A pure DOM grid is fine. Test touch, mouse and keyboard.
+- Default to a portrait Web game with strict TypeScript ES modules, Vite, Canvas for the scene and DOM/CSS for controls. A pure DOM grid is fine. Test touch, mouse and keyboard.
 - Keep the same rules and renderer for Capacitor. Measure cold start, interruption recovery, memory and sustained frame times on a busy scene for 15 minutes.
 - For demanding physics or 3D, compare a small scene in a dedicated engine. Preserve existing native projects.
 
@@ -36,6 +36,8 @@ Read each relevant SKILL.md when its task starts.
 
 | Skill | Decision |
 | --- | --- |
+| principle-type-system-discipline | Read first for state modeling and boundary validation |
+| typescript-best-practices | Read next before editing or reviewing TypeScript |
 | game-design | Core loop, onboarding and recovery |
 | level-design | Route choices and pacing |
 | puzzle | Solver, replay and undo invariants |
@@ -47,7 +49,7 @@ Read each relevant SKILL.md when its task starts.
 
 ## Build one playable level
 
-Replace the lights input check and its test with the requested mechanic, a result and replay. Wire scenes in src/app.js. Feed actions to pure rules in src/game and return state plus one-shot events. Read state in src/render and src/ui. Route audio through src/audio and storage, localization and bridges through src/services. Never import the app entry from feature modules.
+Replace the lights input check and its test with the requested mechanic, a result and replay. Keep src/main.ts thin and coordinate scenes in src/app/. Group files by ownership, responsibility and change patterns. File length is a review signal only. Keep strict checking for source, tests, scripts and Vite config. Model actions and events as discriminated unions, narrow unknown data at boundaries and cover variants exhaustively. Run `pnpm check` to verify types, platform-independent rules and module boundaries. Preserve existing project choices during skill repair. Feed actions to pure rules in src/game and return state plus one-shot events. Read state in src/render and src/ui. Route audio through src/audio and storage, localization and bridges through src/services. Never import the app entry from feature modules.
 
 For turn-based games update on actions. For real time, render with requestAnimationFrame and bound fixed-step catch-up. Reset timing and held input after backgrounding. Map pointer coordinates through the displayed canvas rectangle and handle cancellation. Test repeat input and reward idempotence. Version saved data and exercise migrations without overwriting corrupted originals.
 

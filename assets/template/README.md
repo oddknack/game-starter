@@ -1,11 +1,13 @@
 # Local development
 
-Use Node.js 24 and pnpm 11. Run these commands from the game directory.
+Use strict TypeScript, Node.js 24 and pnpm 11. Group modules by responsibility as described in [AGENTS.md](AGENTS.md). Run these commands from the game directory.
 
 | Command | Purpose |
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Restore dependencies from the lockfile |
 | `pnpm dev` | Start the development server |
+| `pnpm typecheck` | Type-check the project and the rules without browser or Node globals |
+| `pnpm check` | Check types, dependency direction and runtime import cycles |
 | `pnpm verify` | Check the source, run tests and build the game |
 | `pnpm preview` | Preview the production build |
 

@@ -12,6 +12,10 @@ Apply these rules to every new feature and change in this tool.
 - **Bun and TypeScript.** Use Bun, strict TypeScript and the committed `bun.lock` for tool development, builds and tests. Preserve the host game's runtime and package manager.
 - **No manual tool UI.** Do not add dashboards, editors, control panels, interactive report sites or generated pages for manual inspection. Keep game entry points, automated rendering targets and static evidence such as screenshots and diffs when the workflow needs them.
 
+## Generated TypeScript projects
+
+Keep the TypeScript companions in `companions/` with their references and MIT licenses. Read [type system discipline](companions/principle-type-system-discipline.md) before [TypeScript best practices](companions/typescript-best-practices.md) when changing TypeScript. Keep strict checks enabled for generated games. Group modules by responsibility and state ownership. Verify that generated projects enforce rule isolation and reject reverse dependencies and cycles. Use no fixed file-length threshold.
+
 ## Scope for this tool
 
 These rules govern the starter itself. Keep `assets/index.html` as the generated game's entry point. Preserve the game's Node, Vite and pnpm setup. Keep project creation, mobile setup and skill installation independently testable.

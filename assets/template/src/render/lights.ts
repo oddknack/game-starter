@@ -1,7 +1,8 @@
-import { total } from '../game/lights.js'
+import { total } from '../game/lights.ts'
 
-export function draw(canvas, count) {
+export function draw(canvas: HTMLCanvasElement, count: number): void {
   const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error("Canvas 2D is unavailable")
   const palette = getComputedStyle(canvas)
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   for (let i = 0; i < total; i++) {

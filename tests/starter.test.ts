@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { starter } from '../src/skills/install.ts'
 
 const expected = ['audio-design', 'create-game-assets', 'ego-browser', 'game-design', 'game-feel',
-  'game-starter', 'game-ui-and-hud', 'level-design', 'puzzle']
+  'game-starter', 'game-ui-and-hud', 'level-design', 'principle-type-system-discipline', 'puzzle', 'typescript-best-practices']
 
 function setup(t: TestContext) {
   const parent = mkdtempSync(join(tmpdir(), 'game starter-'))
@@ -40,7 +40,7 @@ function check(skills: string) {
 test('the game template stays in English independently of the agent guides', () => {
   const assets = join(starter, 'assets')
   for (const file of readdirSync(assets, { recursive: true, withFileTypes: true })) {
-    if (!file.isFile() || !/\.(?:html|css|m?js|md|json)$/.test(file.name)) continue
+    if (!file.isFile() || !/\.(?:html|css|m?js|ts|md|json)$/.test(file.name)) continue
     const path = join(file.parentPath, file.name)
     assert.doesNotMatch(readFileSync(path, 'utf8'), /\p{Script=Han}/u, path)
   }
@@ -63,6 +63,42 @@ test('create, install packages, check, test and build without any sibling reposi
   assert.ok(existsSync(join(root, 'dist/index.html')))
   assert.ok(!existsSync(join(root, 'mobile')))
   assert.ok(!existsSync(join(skills, 'game-starter/.git')))
+  const instructions = readFileSync(join(root, 'AGENTS.md'), 'utf8')
+  for (const id of ['principle-type-system-discipline', 'typescript-best-practices']) {
+    assert.ok(instructions.includes('.agents/skills/' + id + '/SKILL.md'))
+    assert.ok(existsSync(join(skills, id, 'LICENSE')))
+  }
+  assert.ok(existsSync(join(skills, 'typescript-best-practices/references/patterns.md')))
+  assert.ok(existsSync(join(root, 'src/main.ts')))
+  assert.ok(!existsSync(join(root, 'src/app.js')))
+  assert.equal(JSON.parse(readFileSync(join(root, 'tsconfig.json'), 'utf8')).compilerOptions.strict, true)
+  assert.ok(game.devDependencies.typescript)
+  assert.match(game.scripts.check, /typecheck/)
+  assert.match(game.scripts.verify, /pnpm check/)
+
+  const probe = join(root, 'src/game/probe.ts')
+  const typecheck = () => spawnSync('pnpm', ['exec', 'tsc', '-p', 'tsconfig.game.json'], { cwd: root, encoding: 'utf8' })
+  writeFileSync(probe, 'export function leak(value) { return document.title + value }')
+  const failed = typecheck()
+  assert.notEqual(failed.status, 0)
+  assert.match(failed.stdout, /TS7006/)
+  assert.match(failed.stdout, /document/)
+  rmSync(probe)
+
+  function rejected(relativePath: string, code: string, message: RegExp) {
+    const path = join(root, relativePath)
+    writeFileSync(path, code)
+    const result = spawnSync('node', ['scripts/check.ts'], { cwd: root, encoding: 'utf8' })
+    rmSync(path)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, message)
+  }
+  rejected('src/game/leak.ts', "export * from '../ui/controls.ts'", /Rules must stay independent/)
+  rejected('src/render/leak.ts', "import('../app/start.ts')", /Reverse dependency/)
+  rejected('src/game/legacy.js', 'export const a = 1', /Expected TypeScript/)
+  writeFileSync(join(root, 'src/game/first.ts'), "import './second.ts'")
+  rejected('src/game/second.ts', "import './first.ts'", /Circular import/)
+  rmSync(join(root, 'src/game/first.ts'))
   assert.notEqual(command('create').status, 0)
 })
 
@@ -111,23 +147,19 @@ test('use trusted overrides and fill remaining skills from the bundle', t => {
   mkdirSync(art, { recursive: true })
   cpSync(join(starter, 'companions/create-game-assets.md'), join(art, 'SKILL.md'))
   writeFileSync(join(art, 'extra.txt'), 'custom')
-  ok(command('create', '--skills', custom, '--puzzle'))
+  ok(command('create', '--skills', custom))
   check(skills)
   assert.equal(readFileSync(join(skills, 'create-game-assets/extra.txt'), 'utf8'), 'custom')
 })
 
-test('repair a project created before the rename without duplicating its starter', t => {
-  const { skills, command, existing } = setup(t)
+test('install only the TypeScript starter and reject obsolete CLI flags', t => {
+  const { root, skills, command, existing } = setup(t)
+  assert.notEqual(command('create', '--puzzle').status, 0)
+  assert.ok(!existsSync(root))
   existing()
-  const legacy = join(skills, 'oddknack-game-starter')
-  mkdirSync(legacy, { recursive: true })
-  const original = '---\nname: oddknack-game-starter\ndescription: Earlier starter\n---\nLocal edits\n'
-  writeFileSync(join(legacy, 'SKILL.md'), original)
   ok(command('install-skills'))
-  ok(command('install-skills'))
-  assert.equal(readFileSync(join(legacy, 'SKILL.md'), 'utf8'), original)
-  assert.equal(readdirSync(skills).length, 9)
-  assert.ok(!existsSync(join(skills, 'game-starter')))
+  assert.deepEqual(readdirSync(join(skills, 'game-starter/scripts')).sort(), ['create.ts', 'install-skills.ts'])
+  assert.ok(existsSync(join(skills, 'game-starter/assets/template/src/main.ts')))
 })
 
 test('installed starter can run without the original checkout', t => {

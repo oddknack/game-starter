@@ -2,9 +2,9 @@
 
 [English](README.md) · [中文开发技能](SKILL.zh-CN.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT 许可](LICENSE)
 
-面向竖屏 2D 小游戏的 JavaScript、Canvas 和 Vite 脚手架。执行一次命令即可创建输入示例、安装依赖、运行测试、构建网页，并安装 **9 个项目级技能**。需要原生端时可以加上 Capacitor。
+面向竖屏 2D 小游戏的 严格模式 TypeScript、Canvas 和 Vite 脚手架。执行一次命令即可创建输入示例、安装依赖、运行测试、构建网页，并安装 **11 个项目级技能**。需要原生端时可以加上 Capacitor。
 
-仓库自带八份原创中英双语配套指南，无需其他游戏仓库。技能是给 Agent 阅读的 Markdown。浏览器、原生 SDK、生图服务及其凭据需要单独准备。
+仓库自带八份原创中英双语游戏指南和两份基于 [pstack](https://github.com/backnotprop/pstack/tree/8dc8b6a4d148e04599f0f09ea5043e7a8f87a343/skills) 的 MIT 授权 TypeScript 指南。新项目 AGENTS.md 要求先读类型建模与 TypeScript 最佳实践，按职责和依赖方向分层，校验严格类型、模块边界和运行时循环依赖。生成项目自带全部资料，无需其他游戏仓库。技能是给 Agent 阅读的 Markdown。浏览器、原生 SDK、生图服务及其凭据需要单独准备。
 
 ## 快速开始
 
@@ -27,13 +27,15 @@ pnpm dev
 bun game-starter/scripts/install-skills.ts ./My-Game
 ```
 
-补装可离线重复执行，只写 .agents/。已有技能保留原样。使用旧名称的项目会沿用旧目录，避免重复安装或破坏已有链接。目录不完整时会提示检查。新建命令拒绝覆盖已有项目。
+补装可离线重复执行，只写 .agents/。已有技能保留原样。目录不完整时会提示检查。新建命令拒绝覆盖已有项目。
 
 ## 安装清单
 
 | .agents/skills 下的目录 | 用途 |
 | --- | --- |
 | [game-starter](SKILL.zh-CN.md) | 初始化、架构、技术选型与验收 |
+| [principle-type-system-discipline](companions/principle-type-system-discipline.md) | 状态建模与外部数据校验 |
+| [typescript-best-practices](companions/typescript-best-practices.md) | 严格模式 TypeScript 和模块边界 |
 | [game-design](companions/game-design.md) | 玩法、反馈和教学 |
 | [level-design](companions/level-design.md) | 路线和关卡节奏 |
 | [puzzle](companions/puzzle.md) | 求解、回放与撤销 |
@@ -51,7 +53,7 @@ Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义
 
 - 新目录以字母开头，允许英文字母、数字和单词间的连字符。
 - 新建时添加 `--ios`、`--android` 或两者，创建独立 mobile/ 依赖并同步原生工程。发行前替换示例调试标识。编译与签名要另行准备[原生工具链](https://capacitorjs.com/docs/getting-started/environment-setup)。
-- `--skills /可信项目/.agents` 优先使用同名自定义技能，缺少的项目由内置指南补齐。使用前检查脚本、素材与许可证。兼容旧参数 `--puzzle`，现在默认包含解谜技能。
+- `--skills /可信项目/.agents` 优先使用同名自定义技能，缺少的项目由内置指南补齐。使用前检查脚本、素材与许可证。默认包含解谜技能。
 - 游戏目录内用 `pnpm verify` 检查、测试和构建，`pnpm preview` 试玩。原生同步先执行 `pnpm build:mobile`，再进入 mobile/ 运行 `pnpm exec cap sync ios` 或对应 Android 命令。
 - 分开记录浏览器模拟和真机结果。开发脚手架本身时，在本仓库执行 `bun run verify`。
 
