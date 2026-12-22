@@ -19,6 +19,12 @@ pnpm dev
 
 Open the URL printed by Vite. Tap, click or focus the button and press Space. The counter should cycle through 0 → 1 → 2 → 3 → 0. The demo and generated project files use English in every browser locale. The agent guides remain bilingual. Replace the lights mechanic and its test with your first level.
 
+## Discover local tools
+
+Creation runs a read-only inventory. Agents repeat `pnpm --silent run kit` when starting work and select workflows from the goal. AGENTS.md contains the routing rules. GEMINI.md and CLAUDE.md point to the same instructions. The JSON includes CLI arguments, guides, missing runtimes and build status. It does not run the tools, read keys or submit jobs.
+
+Discovery honors `GAME_KIT_ROOT` first, then looks for the nearest game-kit under an ancestor directory, then checks the local gen-assets launcher in ~/.local/bin. Standalone games still build without Game Kit. A successful inventory only confirms discovery. Verify each selected workflow on the target project.
+
 ## Already have a game?
 
 If the project only has the starter, run this from the parent directory with both folders present. Substitute the path to the game containing package.json.
@@ -40,7 +46,7 @@ This offline command writes only under .agents/. It preserves existing skill fol
 | [level-design](companions/level-design.md) | Routes and pacing |
 | [puzzle](companions/puzzle.md) | Solvers, replay and undo |
 | [game-ui-and-hud](companions/game-ui-and-hud.md) | Touch, accessibility and visual consistency |
-| [create-game-assets](companions/create-game-assets.md) | Art direction, provenance and optional Gen-image workflow |
+| [create-game-assets](companions/create-game-assets.md) | Art direction, provenance and optional gen-assets workflow |
 | [game-feel](companions/game-feel.md) | Input response and animation |
 | [audio-design](companions/audio-design.md) | Mixing and interruptions |
 | [ego-browser](companions/ego-browser.md) | A browser playtest checklist |
@@ -48,6 +54,8 @@ This offline command writes only under .agents/. It preserves existing skill fol
 For Codex, place the complete repository in `~/.codex/skills/game-starter` or your configured skills directory. Other agents can read SKILL.md directly. In a generated project start with AGENTS.md. Example request:
 
 > Use $game-starter to create a portrait delivery puzzle. Connect three pairs of matching symbols without crossing routes. Build one solvable level, undo, restart and a win screen. Use placeholders and report the checks you ran.
+
+Each new image, effect and music file from gen-assets includes a searchable `.asset.json`. Agents check for reusable assets before generating variants. Every UI preview needs matching layout JSON for the same screen, state and revision. See the [UI handoff](SKILL.md#gen-assets).
 
 ## Options and verification
 

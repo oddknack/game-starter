@@ -83,6 +83,7 @@ export function createProject(
     type: 'module',
     scripts: {
       dev: 'vite',
+      kit: 'node scripts/game-kit.ts',
       preview: 'vite preview',
       typecheck: 'tsc --noEmit && tsc -p tsconfig.game.json --noEmit',
       check: 'pnpm typecheck && node scripts/check.ts',
@@ -95,6 +96,7 @@ export function createProject(
   })
   install(root, values.skills)
   pnpm(root, 'install')
+  pnpm(root, '--silent', 'run', 'kit')
   pnpm(root, 'verify')
   if (platforms.length) setupMobile(root, name, base, platforms, put, pnpm)
   console.log('Verified / 验证完成，启动命令', 'pnpm --dir ' + JSON.stringify(root) + ' dev')

@@ -5,6 +5,9 @@ description: Mix music and effects and handle interruptions. 设计音乐、音�
 
 # Audio pass · 声音检查
 
+Search local assets first. Keep every source with its .asset.json and use the project asset reuse rules.
+先检索本地素材。保留每个原文件和对应的 .asset.json，按项目规则复用。
+
 1. Unlock audio on a user gesture. Route music and effects through separate gains into master. Persist preferences independently of temporary interruption state.
    用用户手势解锁音频。音乐和音效分路进总线，持久偏好与临时中断状态分开保存。
 

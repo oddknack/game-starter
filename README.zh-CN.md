@@ -19,6 +19,12 @@ pnpm dev
 
 打开 Vite 输出的地址。触摸、鼠标点击或聚焦按钮后按空格，计数依次为 0 → 1 → 2 → 3 → 0。示例界面和生成的项目模板统一使用英文，不随浏览器语言切换。Agent 技能指南保留中英文。开发时将点灯示例和测试替换成首关玩法。
 
+## 自动发现工具
+
+新建项目时自动执行一次只读检查。AI 开始开发或验收时依照 AGENTS.md 运行 `pnpm --silent run kit`，根据需求组合工具。GEMINI.md、CLAUDE.md 指向同一份规则。JSON 列出命令参数、工具说明、运行依赖和构建状态。检查过程不会启动外部工具、读取密钥或提交生成任务。
+
+优先使用 `GAME_KIT_ROOT`，其次在项目上级目录逐层查找最近的 game-kit，最后检查 ~/.local/bin/gen-assets 指向的工具目录。项目离开工具库仍可独立构建。发现工具后需要实际运行相应命令才能判定该项通过。
+
 ## 已有游戏怎么补装？
 
 如果原项目只有 starter，在两个目录所在的父目录运行下列命令。把 My-Game 换成含 package.json 的游戏目录。
@@ -40,7 +46,7 @@ bun game-starter/scripts/install-skills.ts ./My-Game
 | [level-design](companions/level-design.md) | 路线和关卡节奏 |
 | [puzzle](companions/puzzle.md) | 求解、回放与撤销 |
 | [game-ui-and-hud](companions/game-ui-and-hud.md) | 触控、可读性和视觉一致性 |
-| [create-game-assets](companions/create-game-assets.md) | 美术规范、来源登记与可选 Gen-image 流程 |
+| [create-game-assets](companions/create-game-assets.md) | 美术规范、来源登记与可选 gen-assets 流程 |
 | [game-feel](companions/game-feel.md) | 操作响应与动效 |
 | [audio-design](companions/audio-design.md) | 混音与音频中断 |
 | [ego-browser](companions/ego-browser.md) | 浏览器试玩验收清单 |
@@ -48,6 +54,8 @@ bun game-starter/scripts/install-skills.ts ./My-Game
 Codex 用户可把完整仓库放进 `~/.codex/skills/game-starter` 或自定义的技能目录。其他 Agent 直接读 SKILL.md 或 SKILL.zh-CN.md。进入生成的游戏后先读 AGENTS.md。可以这样下达任务：
 
 > 使用 $game-starter 创建一款竖屏送信解谜游戏。把三对相同图案连接起来，路线不能交叉。先做一个可解关卡、撤销、重试和通关画面，使用占位图，报告实际测试结果。
+
+AI 先检索可复用素材。gen-assets 新生成的图片、音效、背景音乐均附带可检索的 `.asset.json`。每张 UI 设计稿都须配套同页面、同状态、同版本的布局 JSON。详见[素材交接规则](SKILL.zh-CN.md#6-gen-assets-图片和音效)。
 
 ## 参数和验证
 

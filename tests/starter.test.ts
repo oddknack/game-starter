@@ -49,7 +49,18 @@ test('the game template stays in English independently of the agent guides', () 
 
 test('create, install packages, check, test and build without any sibling repositories', t => {
   const { root, skills, command } = setup(t)
-  ok(command('create'))
+  const created = command('create')
+  ok(created)
+  assert.match(created.stdout, /"workflows"/)
+  const checkKit = spawnSync('pnpm', ['--silent', 'run', 'kit'], {
+    cwd: root, encoding: 'utf8', env: { ...process.env, GAME_KIT_ROOT: join(root, 'absent') },
+  })
+  ok(checkKit)
+  const report = JSON.parse(checkKit.stdout)
+  assert.ok(report.tools.every((item: { status: string }) => item.status === 'missing'))
+  for (const name of ['AGENTS.md', 'GEMINI.md', 'CLAUDE.md']) {
+    assert.match(readFileSync(join(root, name), 'utf8'), /pnpm --silent run kit/)
+  }
   check(skills)
   for (const file of ['README.md', 'AGENTS.md']) {
     assert.ok(readFileSync(join(root, file), 'utf8').includes('.agents/skills/game-starter/SKILL.md'))

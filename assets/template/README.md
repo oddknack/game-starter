@@ -5,6 +5,7 @@ Use strict TypeScript, Node.js 24 and pnpm 11. Group modules by responsibility a
 | Command | Purpose |
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Restore dependencies from the lockfile |
+| `pnpm --silent run kit` | Discover local tools and task workflows without running them |
 | `pnpm dev` | Start the development server |
 | `pnpm typecheck` | Type-check the project and the rules without browser or Node globals |
 | `pnpm check` | Check types, dependency direction and runtime import cycles |

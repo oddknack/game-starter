@@ -30,6 +30,10 @@ For an existing package run `bun "$S/scripts/install-skills.ts" .` from the game
 - Keep the same rules and renderer for Capacitor. Measure cold start, interruption recovery, memory and sustained frame times on a busy scene for 15 minutes.
 - For demanding physics or 3D, compare a small scene in a dedicated engine. Preserve existing native projects.
 
+## Select tools by intent
+
+In a generated game, read AGENTS.md and run `pnpm --silent run kit` before development or review. Select and run the relevant workflows from the requested outcome without asking the user for tool names. Combine UI, art, audio, feel, gameplay and review as needed. Open the selected skill and tool guides. Use reported paths instead of assuming a sibling checkout. For older projects without this script, run `node <starter-directory>/assets/template/scripts/game-kit.ts` from the game root. Keep missing tools optional, verify results and respect paid generation, audition and release boundaries.
+
 ## Route work to .agents/skills
 
 Read each relevant SKILL.md when its task starts.
@@ -59,7 +63,11 @@ Keep styles in src/styles, translations in i18n, tests in tests and tooling in s
 
 Maintain one DESIGN.md. Define camera, silhouette, lighting, materials, color roles, type, motion, shared controls and reference paths before producing variants. Reuse tokens.css for both DOM and Canvas. Include focused, pressed, disabled and busy states. Keep text in code and pair color with shape or labels. Try 48 CSS pixel targets and check body text contrast of 4.5 to 1 over the busiest background. Compare the same state at multiple sizes.
 
-## Gen-image
+## gen-assets
+
+Before creating UI art, sound effects or background music, search the project's approved asset folders with `gen-assets --catalog DIR --search TERMS`. Reuse suitable licensed assets directly. Keep each source with its matching `<filename>.asset.json` and record description, usage and tags per job. Use screen and element IDs, gameplay events or music scenes as usage. For variants preview `--reuse FILE.asset.json --folder NEW_DIR --dry-run` before any authorized submission. Keep private receipts out of the game. UI layouts remain required.
+
+Pair every UI design image with layout JSON for the same screen, state and revision. Before generating assets, define design size, stable IDs, parent-relative boxes, layers, asset references, typography, button actions and hit areas in `screen.json`. Use Game UI Compiler to produce `layout.json` and `agent.json`, or use the project's equivalent layout format. Deliver these with the matching preview and assets. Image jobs and receipts cannot replace layout data. Verify the implementation against the approved reference at the same size and state. Mark reconstructed coordinates as estimates until checked.
 
 This optional external CLI and credentials are supplied separately. Check its help and available models first. Keep credentials in private tool configuration. Record the prompt in docs/design/art-prompts.md and the source, rights, target size and status in assets/asset-manifest.json. Example docs/assets/images/jobs/seed.json:
 
@@ -68,12 +76,14 @@ This optional external CLI and credentials are supplied separately. Check its he
 ```
 
 ```sh
-bun --no-env-file ../generate-image/generate.ts --model gpt-image-2.6-sunburst \
+bun --no-env-file ../game-kit/gen-assets/generate.ts --model gpt-image-2.6-sunburst \
   --jobs docs/assets/images/jobs/seed.json --ids seed_token_v1 --use-refs \
   --folder docs/assets/images/inbox --count 1 --max-images 1 --dry-run
 ```
 
-Resolve refs such as references/seed.png from docs/assets/images. Inspect the plan, count and output. Only within an authorized paid request, replace --dry-run with --env-file ../generate-image/.env. Preserve receipts and resume ambiguous jobs without resubmitting. Check alpha, pivot and in-game appearance. Keep working with placeholders if the tool is unavailable.
+Resolve refs such as references/seed.png from docs/assets/images. Inspect the plan, count and output. Only within an authorized paid request, replace --dry-run with --env-file ../game-kit/gen-assets/.env. Preserve receipts and resume ambiguous jobs without resubmitting. Check alpha, pivot and in-game appearance. Keep working with placeholders if the tool is unavailable.
+
+For game sound effects, preview with `gen-assets --sfx --prompt "One dry crystal tap" --duration 0.5 --folder ./local-audio --filename tap.mp3 --dry-run`. Use the private tool environment only for authorized generation. Each candidate makes a separate ElevenLabs request. Keep ambiguous receipts and check billing before any further submission.
 
 ## Mobile and handoff
 

@@ -6,7 +6,7 @@
 
 可直接给 Agent 的任务示例
 
-> 使用 $game-starter 在 games/ 下创建 Moon-Post。做一款竖屏送信解谜游戏，玩家把三封信送到图案相同的邮箱，路线不能交叉。先做 H5 和首关，装依赖和解谜技能，支持撤销、重试和通关。用占位图验证操作，正式美术只准备 Gen-image 任务并预览。运行测试与生产构建，给出试玩地址和验收记录。
+> 使用 $game-starter 在 games/ 下创建 Moon-Post。做一款竖屏送信解谜游戏，玩家把三封信送到图案相同的邮箱，路线不能交叉。先做 H5 和首关，装依赖和解谜技能，支持撤销、重试和通关。用占位图验证操作，正式美术只准备 gen-assets 任务并预览。运行测试与生产构建，给出试玩地址和验收记录。
 
 ## 1. 确定交付目标
 
@@ -56,7 +56,7 @@ pnpm dev
 | SFX、BGM、音量与中断 | audio-design |
 | 浏览器实玩与截图 | ego-browser |
 
-八份双语游戏技能为本项目编写的独立指南，另外两份 TypeScript 技能保留上游 MIT 许可和参考资料。浏览器、原生工具链与 Gen-image CLI 需单独提供。使用 ego-browser 时先运行 `ego-browser skill`，缺失时按实际环境选择其他可用的浏览器并记录。
+八份双语游戏技能为本项目编写的独立指南，另外两份 TypeScript 技能保留上游 MIT 许可和参考资料。浏览器、原生工具链与 gen-assets CLI 需单独提供。使用 ego-browser 时先运行 `ego-browser skill`，缺失时按实际环境选择其他可用的浏览器并记录。
 
 ## 4. TypeScript 文件落位和依赖方向
 
@@ -95,9 +95,19 @@ mobile/                    可选，原生依赖、配置与平台工程
 | 信息密度 | HUD 只常驻局内必读项。背景铺满，操作区避开安全区。触控热区以 48 CSS px 起测，正文对比度目标 4.5∶1，重要图形 3∶1。颜色配合形状、图案或数字 |
 | 回归 | 同一关卡、同一状态、同一尺寸并排比对首页、局内、结算。看灰阶、最繁忙背景、最长译文、按下态和键盘焦点。记录截图路径和允许差异 |
 
-## 6. Gen-image 静图流水线
+## 按需求选用工具
 
-游戏根目录旁放置 `generate-image/generate.ts` 及配套模块。它是独立 Bun CLI。优先使用真实目录，软链接入口可能导致 CLI 静默退出。先看工具 README 和 `bun --no-env-file ../generate-image/generate.ts --help`。若只有工具压缩包，检查目录后解压到独立位置。密钥只留在工具私有配置中，勿输出、复制进项目或写入 VITE_ 变量。缺工具或凭据时继续做占位、交互、台账和可执行的预览准备。
+在新项目中先读 AGENTS.md，开始开发或验收时从游戏根目录运行 `pnpm --silent run kit`。根据用户要达成的效果选择并执行任务所需的步骤，无需用户点名工具。可组合界面、美术、声音、手感、玩法和验收流程。读取对应技能和工具指引，优先使用探测到的路径。旧项目没有该脚本时，在游戏根目录运行 `node <脚手架目录>/assets/template/scripts/game-kit.ts`。缺工具时继续独立工作，说明未验证的部分。遵守已有付费、试听确认与发布授权范围。
+
+## 6. gen-assets 图片和音效
+
+生成 UI 图片、音效或背景音乐前，先用 `gen-assets --catalog DIR --search TERMS` 检索项目允许复用的素材目录。核对用途和授权后直接复用已有文件。每个素材保留同名 `.asset.json`，任务填写描述、用途和标签，分别注明页面与元素、游戏事件或音乐场景。需要变体时先用 `--reuse FILE.asset.json --folder NEW_DIR --dry-run` 预演。不要复制供应商私有回执。UI 页面仍需配套布局。
+
+每张 UI 设计稿必须附同一页面、状态和版本的布局 JSON。生图前在 `screen.json` 定义设计尺寸、元素 ID、父子坐标、图层、素材引用、文字样式、按钮动作与热区。使用 Game UI Compiler 输出 `layout.json` 与 `agent.json`，或沿用项目等价格式。和对应预览图、独立素材一起交付。生图任务和回执不能充当布局。对照同尺寸、同状态的批准稿验收，反推坐标在核对前标为估算。
+
+游戏音效可用 `gen-assets --sfx --prompt "One dry crystal tap" --duration 0.5 --folder ./local-audio --filename tap.mp3 --dry-run` 预演。获准付费生成时才加载工具的私有环境文件。每个候选单独请求 ElevenLabs，结果不明确时保留回执，先核对计费。
+
+在游戏根目录使用独立的 Bun 工具 `../game-kit/gen-assets/generate.ts`。先看工具 README 和 `bun --no-env-file ../game-kit/gen-assets/generate.ts --help`。若只有工具压缩包，检查目录后解压到独立位置。密钥只留在工具私有配置中，勿输出、复制进项目或写入 VITE_ 变量。缺工具或凭据时继续做占位、交互、台账和可执行的预览准备。
 
 1. 提交前把共享约束与单张差异写入 docs/design/art-prompts.md，把任务写入 docs/assets/images/jobs/seed.json，在 assets/asset-manifest.json 登记相同 ID、来源、模型、用途、目标显示尺寸、参考图、提示词路径、状态和权利信息。沿用已有清单结构。
 2. 下面仅示范一张基准道具。替换为本作描述。后续变体用 `"refs":["references/seed.png"]`，对应 docs/assets/images/references/seed.png。工具以 jobs 文件夹的上一级解析 refs。批量调用带 --use-refs，显式 --ids 会选中指定 ID，即使状态不为 todo。
@@ -115,12 +125,12 @@ mobile/                    可选，原生依赖、配置与平台工程
 3. 在游戏根目录预览。示例模型需按服务商支持情况核对，通过 --model 显式传入。核对任务数、输出路径、尺寸、参考图、提示词和状态，应看到 would-submit 或已有任务状态。无输出或缺图跳过不能算通过。
 
 ```sh
-bun --no-env-file ../generate-image/generate.ts --model gpt-image-2.6-sunburst \
+bun --no-env-file ../game-kit/gen-assets/generate.ts --model gpt-image-2.6-sunburst \
   --jobs docs/assets/images/jobs/seed.json --ids seed_token_v1 --use-refs \
   --folder docs/assets/images/inbox --count 1 --max-images 1 --dry-run
 ```
 
-4. 用户任务包含实际生图且在授权数量内时，把 --dry-run 换成 `--env-file ../generate-image/.env`。先做一张基准图。网络中断保留原文件、路径和 .task.json，按工具说明续查同一次任务。受理情况不明时先核对回执，避免换名重复计费。
+4. 用户任务包含实际生图且在授权数量内时，把 --dry-run 换成 `--env-file ../game-kit/gen-assets/.env`。先做一张基准图。网络中断保留原文件、路径和 .task.json，按工具说明续查同一次任务。受理情况不明时先核对回执，避免换名重复计费。
 5. 用可用的图像检查工具验证尺寸与真实 alpha，制作整组预览。检查浅深底毛边、锚点、留白和实际游戏尺寸，地砖做 3×3 拼接。合格后将成品放入 assets/，写回采用路径、处理记录、状态与检查结果。候选、原图与回执留在发布目录外。
 
 ## 7. 给已有 H5 增加 Capacitor
